@@ -10,14 +10,21 @@
   // Nav hairline once the page scrolls
   const nav = document.querySelector('[data-nav]');
   const hero = document.querySelector('.hero');
+  const bg = document.querySelector('.bgphoto');
   let ticking = false;
+  let lastP = '';
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       const h = hero ? hero.offsetHeight : window.innerHeight;
       const p = Math.min(Math.max(window.scrollY / h, 0), 1);
-      if (!reduce) doc.style.setProperty('--p', p.toFixed(3));
+      const pv = p.toFixed(3);
+      if (!reduce && pv !== lastP) {
+        lastP = pv;
+        if (bg) bg.style.setProperty('--p', pv);
+        if (hero) hero.style.setProperty('--p', pv);
+      }
       nav.classList.toggle('is-scrolled', window.scrollY > h - 80);
       nav.classList.toggle('is-floating', window.scrollY > 8);
       ticking = false;
@@ -53,12 +60,12 @@
         if (!entry.isIntersecting) return;
         const el = entry.target;
         const siblings = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-        el.style.setProperty('--delay', `${Math.min(siblings.indexOf(el), 5) * 70}ms`);
+        el.style.setProperty('--delay', `${Math.min(siblings.indexOf(el), 3) * 40}ms`);
         el.classList.add('is-in');
         el.querySelectorAll('[data-count]').forEach(countUp);
         io.unobserve(el);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });
     items.forEach((el) => io.observe(el));
   }
 
