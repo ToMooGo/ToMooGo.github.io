@@ -27,6 +27,7 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#education">Education</a></li>
+          <li><a href="#donate">Donate</a></li>
           <li><a href="#contact" class="nav__cta">Contact</a></li>
         </ul>
       </nav>
@@ -624,6 +625,43 @@
             <li><strong>French</strong><span>B1</span></li>
             <li><strong>Hungarian</strong><span>B1</span></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONATE -->
+    <section class="section" id="donate" aria-labelledby="donate-title">
+      <div class="wrap">
+        <div class="donate reveal">
+          <div class="donate__text">
+            <p class="eyebrow">Donate</p>
+            <h2 id="donate-title">Find my work useful?</h2>
+            <p>My dashboards, virtual labs and notebooks are free to use. If one helped you, a small donation keeps new projects coming.</p>
+            <div class="donate__ways">
+              <div class="donate__way">
+                <h3>Lao QR bank transfer</h3>
+                <p>Scan with BCEL One or any LAPNet banking app. Choose kip or US dollars.</p>
+              </div>
+              <div class="donate__way">
+                <h3>Credit or debit card</h3>
+                <p>Visa, Mastercard and more, from anywhere in the world.</p>
+                <!-- CARD LINK: replace href with your Stripe / PayPal / Buy Me a Coffee link and remove aria-disabled -->
+                <a class="btn btn--primary donate__btn" href="#" data-donate-link aria-disabled="true">Pay by card · coming soon</a>
+              </div>
+            </div>
+          </div>
+          <div class="donate__qrbox">
+            <div class="donate__cur" role="tablist" aria-label="Currency">
+              <button role="tab" aria-selected="true" aria-controls="qr-lak" id="qrtab-lak">LAK ₭</button>
+              <button role="tab" aria-selected="false" aria-controls="qr-usd" id="qrtab-usd" tabindex="-1">USD $</button>
+            </div>
+            <figure class="donate__qr" id="qr-lak" role="tabpanel" aria-labelledby="qrtab-lak">
+              <img src="assets/donate-qr-lak.png" width="352" height="482" alt="Lao QR code to donate in kip (LAK) to Xaysomvang Thammavong, BCEL">
+            </figure>
+            <figure class="donate__qr" id="qr-usd" role="tabpanel" aria-labelledby="qrtab-usd" hidden>
+              <img src="assets/donate-qr-usd.png" width="352" height="482" loading="lazy" alt="Lao QR code to donate in US dollars (USD) to Xaysomvang Thammavong, BCEL">
+            </figure>
+          </div>
         </div>
       </div>
     </section>

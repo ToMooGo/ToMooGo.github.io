@@ -85,6 +85,20 @@
     });
   }
 
+
+  // Donate currency tabs (LAK / USD QR)
+  const cur = document.querySelector('.donate__cur');
+  if (cur) {
+    const ts = [...cur.querySelectorAll('[role="tab"]')];
+    ts.forEach((t) => t.addEventListener('click', () => {
+      ts.forEach((u) => {
+        const on = u === t;
+        u.setAttribute('aria-selected', on); u.tabIndex = on ? 0 : -1;
+        document.getElementById(u.getAttribute('aria-controls')).hidden = !on;
+      });
+    }));
+  }
+
   // Highlight current section in nav
   const links = [...document.querySelectorAll('.nav__links a[href^="#"]')];
   const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
