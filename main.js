@@ -106,6 +106,74 @@
     }));
   }
 
+
+  // Mockup showcase: shows 4 at a time and slides one step every few seconds
+  const track = document.querySelector('[data-showcase]');
+  if (track) {
+    const step = () => {
+      const item = track.querySelector('.showcase__item');
+      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : 300;
+    };
+    const go = (dir) => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      if (dir > 0 && track.scrollLeft >= max) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth });
+      else track.scrollBy({ left: dir * step() });
+    };
+    document.querySelector('[data-showcase-prev]')?.addEventListener('click', () => go(-1));
+    document.querySelector('[data-showcase-next]')?.addEventListener('click', () => go(1));
+    let paused = false, visible = false;
+    const box = track.parentElement;
+    ['mouseenter', 'focusin', 'touchstart'].forEach((e) => box.addEventListener(e, () => { paused = true; }, { passive: true }));
+    ['mouseleave', 'focusout'].forEach((e) => box.addEventListener(e, () => { paused = false; }));
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(box);
+    if (!reduce) setInterval(() => { if (visible && !paused && !document.hidden) go(1); }, 3200);
+  }
+
+
+  // Message window: DM or hire request, sent through the visitor's email app
+  const chat = document.getElementById('chat');
+  const fab = document.querySelector('.chat-fab');
+  if (chat && fab) {
+    const form = chat.querySelector('[data-chat-form]');
+    const hireBox = chat.querySelector('.chat__hire');
+    const modes = [...chat.querySelectorAll('[data-mode]')];
+    let mode = 'dm';
+    const setMode = (m) => {
+      mode = m;
+      modes.forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === m));
+      hireBox.hidden = m !== 'hire';
+      form.message.placeholder = m === 'hire' ? 'What would you like me to work on?' : 'Write your message…';
+    };
+    modes.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    const open = (m) => { setMode(m || mode); chat.hidden = false; fab.setAttribute('aria-expanded', 'true'); setTimeout(() => form.name.focus(), 50); };
+    const close = () => { chat.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.focus(); };
+    document.querySelectorAll('[data-chat-open]').forEach((b) => b.addEventListener('click', () => {
+      if (b === fab && !chat.hidden) close(); else open(b.dataset.chatOpen);
+    }));
+    chat.querySelector('[data-chat-close]').addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !chat.hidden) close(); });
+    // Show the button once the visitor is past the hero
+    const showFab = () => fab.classList.toggle('is-on', window.scrollY > (hero ? hero.offsetHeight * 0.6 : 400));
+    showFab(); window.addEventListener('scroll', showFab, { passive: true });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      ['name', 'email', 'message'].forEach((n) => {
+        const f = form[n]; const bad = !f.value.trim() || (n === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));
+        f.classList.toggle('is-invalid', bad); if (bad && ok) { f.focus(); ok = false; }
+      });
+      if (!ok) return;
+      const v = (n) => form[n].value.trim();
+      const subject = mode === 'hire' ? `Hiring enquiry: ${v('work')}${v('company') ? ' at ' + v('company') : ''}` : `Message from ${v('name')} via your portfolio`;
+      const lines = [v('message'), '', `From: ${v('name')} <${v('email')}>`];
+      if (mode === 'hire') lines.push(`Company: ${v('company') || '-'}`, `Type of work: ${v('work')}`, `Timeline: ${v('when') || '-'}`);
+      window.location.href = `mailto:tom.physics.unideb@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const t = document.querySelector('[data-toast]');
+      if (t) { t.textContent = 'Opening your email app…'; t.classList.add('is-on'); setTimeout(() => t.classList.remove('is-on'), 2500); }
+    });
+  }
+
   // Highlight current section in nav
   const links = [...document.querySelectorAll('.nav__links a[href^="#"]')];
   const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);

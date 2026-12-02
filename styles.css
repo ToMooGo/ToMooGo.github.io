@@ -641,10 +641,66 @@ main { padding-top: 56px; }
 @media (max-width: 860px) { .donate { grid-template-columns: 1fr; } .donate__qrbox { max-width: 300px; justify-self: center; width: 100%; } }
 @media (max-width: 560px) { .donate__ways { grid-template-columns: 1fr; } }
 
-/* ---------- Mockup showcase (top of Across my projects) ---------- */
-.showcase { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+/* ---------- Mockup showcase (sliding, 4 visible) ---------- */
+.showcase { position: relative; margin-bottom: 32px; --gap: 16px; --per: 4; }
+.showcase__track {
+  display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; padding-bottom: 4px;
+}
+.showcase__track::-webkit-scrollbar { display: none; }
+.showcase__item { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); scroll-snap-align: start; }
 .showcase__btn { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-alt); box-shadow: var(--shadow); }
 .showcase__btn img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s var(--ease-out); }
 @media (hover: hover) { .showcase__btn:hover img { transform: scale(1.04); } }
 .showcase h4 { margin-top: 10px; font-size: 15px; font-weight: 600; }
-@media (max-width: 1000px) { .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.showcase__nav {
+  position: absolute; top: calc((100% - 34px) / 2 - 20px); width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 24px; line-height: 1;
+  display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); z-index: 2;
+}
+.showcase__nav--prev { left: -18px; }
+.showcase__nav--next { right: -18px; }
+@media (max-width: 1000px) { .showcase { --per: 2; } .showcase__nav--prev { left: -8px; } .showcase__nav--next { right: -8px; } }
+
+/* ---------- Message window ---------- */
+.chat-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font: 600 15px/1 var(--font);
+  box-shadow: 0 10px 30px rgba(31,111,235,.35);
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .3s var(--ease-out);
+}
+.chat-fab.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.chat-fab span[aria-hidden] { font-size: 18px; }
+.chat {
+  position: fixed; right: 20px; bottom: 84px; z-index: 61; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 110px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(10,20,50,.28); animation: chatIn .28s var(--ease-out);
+}
+@keyframes chatIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.chat__head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.chat__head img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.7); }
+.chat__head h2 { font-size: 16px; color: #fff; }
+.chat__head p { font-size: 12px; opacity: .9; display: flex; align-items: center; gap: 6px; }
+.chat__dot { width: 8px; height: 8px; border-radius: 50%; background: #5df2a5; }
+.chat__close { margin-left: auto; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 20px; cursor: pointer; }
+.chat__body { padding: 16px; overflow-y: auto; display: grid; gap: 14px; }
+.chat__bubble { background: var(--bg-alt); padding: 12px 14px; border-radius: 16px 16px 16px 4px; font-size: 14px; max-width: 90%; }
+.chat__mode { display: flex; padding: 4px; gap: 2px; background: var(--bg-alt); border-radius: 999px; }
+.chat__mode button { flex: 1; appearance: none; border: 0; background: transparent; cursor: pointer; font: 500 14px/1 var(--font); color: var(--muted); padding: 9px 10px; border-radius: 999px; }
+.chat__mode button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.chat__form { display: grid; gap: 10px; }
+.chat__hire { display: grid; gap: 10px; }
+.chat__hire[hidden] { display: none; }
+.chat__form label { display: grid; gap: 5px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.chat__form input, .chat__form select, .chat__form textarea {
+  font: 400 15px/1.4 var(--font); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%;
+}
+.chat__form textarea { resize: vertical; min-height: 90px; }
+.chat__form :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chat__form .is-invalid { border-color: #e5484d; }
+.chat__send { width: 100%; justify-content: center; }
+.chat__note { font-size: 12px; color: var(--muted); text-align: center; }
+@media (max-width: 560px) { .chat-fab__label { display: none; } .chat-fab { padding: 14px; } .chat { right: 12px; bottom: 80px; } }
+@media (prefers-reduced-motion: reduce) { .chat { animation: none; } .chat-fab { transition: none; } }
