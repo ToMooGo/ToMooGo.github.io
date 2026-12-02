@@ -242,4 +242,44 @@
       }
     });
   });
+
+  // Research card: GIF slider with a time bar
+  document.querySelectorAll('[data-gslider]').forEach((el) => {
+    const track = el.querySelector('.gslider__track');
+    const slides = [...track.children];
+    const dots = [...el.querySelectorAll('[data-gs-dot]')];
+    const cap = el.querySelector('.gslider__cap');
+    const bar = el.querySelector('.gslider__time span');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUR = 7000;
+    el.style.setProperty('--gs-dur', DUR + 'ms');
+    let i = 0, timer = null, left = DUR, started = 0, visible = false, hover = false;
+    const load = (k) => { const img = slides[k] && slides[k].querySelector('img[data-src]'); if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
+    const restartBar = () => { bar.classList.remove('is-run'); void bar.offsetWidth; if (!reduce) bar.classList.add('is-run'); };
+    const go = (k) => {
+      i = (k + slides.length) % slides.length;
+      load(i); load((i + 1) % slides.length);
+      track.style.transform = `translateX(-${i * 100}%)`;
+      slides.forEach((s, n) => s.toggleAttribute('aria-hidden', n !== i));
+      dots.forEach((d, n) => d.toggleAttribute('aria-current', n === i));
+      dots[i].setAttribute('aria-current', 'true');
+      cap.textContent = slides[i].dataset.cap || '';
+      left = DUR; restartBar(); schedule();
+    };
+    const schedule = () => { clearTimeout(timer); if (reduce || hover || !visible) return; started = Date.now(); timer = setTimeout(() => go(i + 1), left); };
+    const pause = () => { if (timer) { clearTimeout(timer); timer = null; left = Math.max(300, left - (Date.now() - started)); } el.classList.add('is-paused'); };
+    const resume = () => { el.classList.remove('is-paused'); schedule(); };
+    el.querySelector('[data-gs-prev]').addEventListener('click', () => go(i - 1));
+    el.querySelector('[data-gs-next]').addEventListener('click', () => go(i + 1));
+    dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
+    el.addEventListener('mouseenter', () => { hover = true; pause(); });
+    el.addEventListener('mouseleave', () => { hover = false; resume(); });
+    let x0 = null;
+    el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { load(1); resume(); } else pause(); }, { threshold: 0.3 }).observe(el);
+    } else { visible = true; }
+    restartBar(); if (!visible) el.classList.add('is-paused');
+  });
 })();
