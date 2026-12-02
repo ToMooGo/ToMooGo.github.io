@@ -25,7 +25,7 @@
         <ul class="nav__links">
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
+          <li><a href="#skills">Services</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#donate">Donate</a></li>
           <li><a href="#contact" class="nav__cta">Contact</a></li>
@@ -78,6 +78,39 @@
           <p class="stat__label">real-company projects: a mine, a fuel distributor and a national big-data plan</p>
         </div>
       </div>
+      <div class="wrap stats__cards">
+          <div class="cards">
+            <article class="card reveal">
+              <p class="tag">R · Discrete-event simulation</p>
+              <h3>Operations performance and KPI reliability</h3>
+              <p>A service-process simulator validated against the analytical benchmark at 100,000 customers per run.</p>
+              <ul class="card__points">
+                <li>Raising utilisation from 50% to 90.9% made average waits <strong>18× longer</strong> and widened KPI error from &lt;1% to 14%.</li>
+                <li>Root-caused <strong>4 of 6</strong> failed confidence intervals to dependent sampling, then fixed them with independent replications and batch means.</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <p class="tag">R · Stochastic optimisation</p>
+              <h3>Production planning under uncertain demand</h3>
+              <p>A make-or-buy decision where demand averages 100 units with a standard deviation of 30.</p>
+              <ul class="card__points">
+                <li>Derived an optimal order of <strong>83 units</strong> at an expected cost of 71.4.</li>
+                <li>Showed 50 scenarios give unstable costs (58–77) while 1,000 converge to <strong>within 1.7%</strong>, defining the data an auditable plan needs.</li>
+              </ul>
+            </article>
+
+            <article class="card reveal">
+              <p class="tag">R · Monte Carlo risk</p>
+              <h3>Value-at-Risk and shortfall probability</h3>
+              <p>Threshold-loss probability for a 10-asset derivatives portfolio over 3,000 scenarios.</p>
+              <ul class="card__points">
+                <li>Delta-gamma approximation matched full revaluation at <strong>0.998</strong> correlation.</li>
+                <li>Importance sampling tightened the interval on a rare 3.5% loss from 3.19% to <strong>1.08%</strong>.</li>
+              </ul>
+            </article>
+          </div>
+      </div>
     </section>
 
     <!-- WORK -->
@@ -123,37 +156,6 @@
           </div>
         </article>
 
-        <div class="cards">
-          <article class="card reveal">
-            <p class="tag">R · Discrete-event simulation</p>
-            <h3>Operations performance and KPI reliability</h3>
-            <p>A service-process simulator validated against the analytical benchmark at 100,000 customers per run.</p>
-            <ul class="card__points">
-              <li>Raising utilisation from 50% to 90.9% made average waits <strong>18× longer</strong> and widened KPI error from &lt;1% to 14%.</li>
-              <li>Root-caused <strong>4 of 6</strong> failed confidence intervals to dependent sampling, then fixed them with independent replications and batch means.</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <p class="tag">R · Stochastic optimisation</p>
-            <h3>Production planning under uncertain demand</h3>
-            <p>A make-or-buy decision where demand averages 100 units with a standard deviation of 30.</p>
-            <ul class="card__points">
-              <li>Derived an optimal order of <strong>83 units</strong> at an expected cost of 71.4.</li>
-              <li>Showed 50 scenarios give unstable costs (58–77) while 1,000 converge to <strong>within 1.7%</strong>, defining the data an auditable plan needs.</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <p class="tag">R · Monte Carlo risk</p>
-            <h3>Value-at-Risk and shortfall probability</h3>
-            <p>Threshold-loss probability for a 10-asset derivatives portfolio over 3,000 scenarios.</p>
-            <ul class="card__points">
-              <li>Delta-gamma approximation matched full revaluation at <strong>0.998</strong> correlation.</li>
-              <li>Importance sampling tightened the interval on a rare 3.5% loss from 3.19% to <strong>1.08%</strong>.</li>
-            </ul>
-          </article>
-        </div>
 
         <div class="figs figs--more">
           <div class="figs__head reveal">
@@ -568,25 +570,25 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <header class="section__head reveal">
-          <p class="eyebrow">Skills</p>
-          <h2 id="skills-title">The toolkit.</h2>
+          <p class="eyebrow">Services</p>
+          <h2 id="skills-title">How I can help you.</h2>
         </header>
         <div class="skills">
           <div class="skill reveal">
-            <h3>Business analysis</h3>
-            <p>Requirements elicitation, traceability, process improvement, change management, compliance, business value.</p>
+            <h3>Business analysis &amp; KPI design</h3>
+            <p>I map your processes, gather requirements from stakeholders and define the KPIs that show what is working, then turn findings into clear recommendations.</p>
           </div>
           <div class="skill reveal">
-            <h3>Planning &amp; risk</h3>
-            <p>Scenario analysis, capacity and inventory planning, stochastic optimisation, VaR and CVaR, P&amp;L analysis, KPI design.</p>
+            <h3>Dashboards &amp; reporting</h3>
+            <p>I build interactive Power BI and web dashboards, Excel models and publication-ready LaTeX reports, so managers see the numbers that matter at a glance.</p>
           </div>
           <div class="skill reveal">
-            <h3>Analytics &amp; statistics</h3>
-            <p>Hypothesis testing, regression, time series, distribution fitting, Monte Carlo, root-cause analysis.</p>
+            <h3>Forecasting, planning &amp; risk</h3>
+            <p>I model demand, capacity and inventory, run Monte Carlo scenarios and estimate VaR, so you can plan budgets and decisions under uncertainty.</p>
           </div>
           <div class="skill reveal">
-            <h3>Working with people</h3>
-            <p>Project and stakeholder management, data governance, negotiation, quality testing, clear communication.</p>
+            <h3>Data science &amp; research</h3>
+            <p>I clean messy data, test hypotheses, build regression and machine-learning models in Python and R, and support physics and materials research projects.</p>
           </div>
         </div>
         <h3 class="tools__title reveal">Tools I use</h3>
