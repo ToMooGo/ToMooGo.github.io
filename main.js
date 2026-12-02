@@ -251,7 +251,7 @@
     const cap = el.querySelector('.gslider__cap');
     const bar = el.querySelector('.gslider__time span');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DUR = 7000;
+    const DUR = 3000;
     el.style.setProperty('--gs-dur', DUR + 'ms');
     let i = 0, timer = null, left = DUR, started = 0, visible = false, hover = false;
     const load = (k) => { const img = slides[k] && slides[k].querySelector('img[data-src]'); if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };

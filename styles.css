@@ -748,7 +748,7 @@ main { padding-top: 56px; }
 .gslider__dots button[aria-current="true"] { width: 22px; border-radius: 4px; background: #8ab89a; }
 .gslider__time { height: 3px; background: rgba(255,255,255,.08); }
 .gslider__time span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #8ab89a, #f7c55a, #f08a6c); }
-.gslider__time span.is-run { animation: gsTime var(--gs-dur, 7s) linear forwards; }
+.gslider__time span.is-run { animation: gsTime var(--gs-dur, 3s) linear forwards; }
 .gslider.is-paused .gslider__time span { animation-play-state: paused; }
 @keyframes gsTime { to { width: 100%; } }
 @media (hover: none) { .gslider__nav { opacity: 1; } }
