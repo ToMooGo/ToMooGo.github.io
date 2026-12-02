@@ -707,3 +707,14 @@ main { padding-top: 56px; }
 
 .stats__cards { margin-top: clamp(32px, 5vw, 56px); }
 .chat[hidden] { display: none; }
+
+/* Message window: solid 90% background so it stays readable over the page */
+.chat {
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+}
+.chat__form input, .chat__form select, .chat__form textarea { background: #fff; }
+@media (prefers-color-scheme: dark) {
+  .chat { background: rgba(20, 26, 46, 0.9); }
+  .chat__form input, .chat__form select, .chat__form textarea { background: #1c2340; }
+}
