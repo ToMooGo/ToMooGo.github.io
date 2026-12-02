@@ -83,38 +83,29 @@
           <p class="stat__label">real-company projects: a mine, a fuel distributor and a national big-data plan</p>
         </div>
       </div>
-      <div class="wrap stats__cards">
-          <div class="cards">
-            <article class="card reveal">
-              <p class="tag">R · Discrete-event simulation</p>
-              <h3>Operations performance and KPI reliability</h3>
-              <p>A service-process simulator validated against the analytical benchmark at 100,000 customers per run.</p>
-              <ul class="card__points">
-                <li>Raising utilisation from 50% to 90.9% made average waits <strong>18× longer</strong> and widened KPI error from &lt;1% to 14%.</li>
-                <li>Root-caused <strong>4 of 6</strong> failed confidence intervals to dependent sampling, then fixed them with independent replications and batch means.</li>
-              </ul>
-            </article>
-
-            <article class="card reveal">
-              <p class="tag">R · Stochastic optimisation</p>
-              <h3>Production planning under uncertain demand</h3>
-              <p>A make-or-buy decision where demand averages 100 units with a standard deviation of 30.</p>
-              <ul class="card__points">
-                <li>Derived an optimal order of <strong>83 units</strong> at an expected cost of 71.4.</li>
-                <li>Showed 50 scenarios give unstable costs (58–77) while 1,000 converge to <strong>within 1.7%</strong>, defining the data an auditable plan needs.</li>
-              </ul>
-            </article>
-
-            <article class="card reveal">
-              <p class="tag">R · Monte Carlo risk</p>
-              <h3>Value-at-Risk and shortfall probability</h3>
-              <p>Threshold-loss probability for a 10-asset derivatives portfolio over 3,000 scenarios.</p>
-              <ul class="card__points">
-                <li>Delta-gamma approximation matched full revaluation at <strong>0.998</strong> correlation.</li>
-                <li>Importance sampling tightened the interval on a rare 3.5% loss from 3.19% to <strong>1.08%</strong>.</li>
-              </ul>
-            </article>
+      <div class="wrap stats__cards" id="skills" aria-labelledby="skills-title">
+        <header class="section__head reveal">
+          <p class="eyebrow">Services</p>
+          <h2 id="skills-title">How I can help you.</h2>
+        </header>
+        <div class="skills">
+          <div class="skill reveal">
+            <h3>Business analysis &amp; KPI design</h3>
+            <p>I map your processes, gather requirements from stakeholders and define the KPIs that show what is working, then turn findings into clear recommendations.</p>
           </div>
+          <div class="skill reveal">
+            <h3>Dashboards &amp; reporting</h3>
+            <p>I build interactive Power BI and web dashboards, Excel models and publication-ready LaTeX reports, so managers see the numbers that matter at a glance.</p>
+          </div>
+          <div class="skill reveal">
+            <h3>Forecasting, planning &amp; risk</h3>
+            <p>I model demand, capacity and inventory, run Monte Carlo scenarios and estimate VaR, so you can plan budgets and decisions under uncertainty.</p>
+          </div>
+          <div class="skill reveal">
+            <h3>Data science &amp; research</h3>
+            <p>I clean messy data, test hypotheses, build regression and machine-learning models in Python and R, and support physics and materials research projects.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -571,32 +562,13 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
+    <!-- TOOLS -->
+    <section class="section" id="tools" aria-labelledby="tools-title">
       <div class="wrap">
         <header class="section__head reveal">
-          <p class="eyebrow">Services</p>
-          <h2 id="skills-title">How I can help you.</h2>
+          <p class="eyebrow">Toolkit</p>
+          <h2 id="tools-title">Tools I use.</h2>
         </header>
-        <div class="skills">
-          <div class="skill reveal">
-            <h3>Business analysis &amp; KPI design</h3>
-            <p>I map your processes, gather requirements from stakeholders and define the KPIs that show what is working, then turn findings into clear recommendations.</p>
-          </div>
-          <div class="skill reveal">
-            <h3>Dashboards &amp; reporting</h3>
-            <p>I build interactive Power BI and web dashboards, Excel models and publication-ready LaTeX reports, so managers see the numbers that matter at a glance.</p>
-          </div>
-          <div class="skill reveal">
-            <h3>Forecasting, planning &amp; risk</h3>
-            <p>I model demand, capacity and inventory, run Monte Carlo scenarios and estimate VaR, so you can plan budgets and decisions under uncertainty.</p>
-          </div>
-          <div class="skill reveal">
-            <h3>Data science &amp; research</h3>
-            <p>I clean messy data, test hypotheses, build regression and machine-learning models in Python and R, and support physics and materials research projects.</p>
-          </div>
-        </div>
-        <h3 class="tools__title reveal">Tools I use</h3>
         <p class="tools__group reveal">Business, BI &amp; reporting</p>
         <ul class="tools reveal" aria-label="Business, BI and reporting">
           <li class="tool"><span class="tool__logo"><img src="assets/logos/powerbi.svg" alt="" width="32" height="32"></span><span class="tool__name">Power BI</span><span class="tool__use">Dashboards · Power Query</span></li>
