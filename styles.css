@@ -728,3 +728,7 @@ main { padding-top: 56px; }
   .portrait-col .portrait { order: 0; justify-self: stretch; margin-bottom: 0; }
   .portrait__cta { justify-content: flex-start; }
 }
+
+/* Service card illustrations */
+.skill__art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; margin-bottom: 18px; background: #10273a; box-shadow: 0 10px 30px -14px rgba(0,0,0,.5); }
+.skill__art--gif { object-fit: contain; background: #03060f; }
