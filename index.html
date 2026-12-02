@@ -139,19 +139,19 @@
           </div>
           <div class="feature__media">
             <div class="tabs" role="tablist" aria-label="Project previews">
-              <button role="tab" aria-selected="true" aria-controls="shot-returns" id="tab-returns">Returns</button>
-              <button role="tab" aria-selected="false" aria-controls="shot-orepl" id="tab-orepl" tabindex="-1">Ore P&amp;L tracker</button>
+              <button role="tab" aria-selected="true" aria-controls="shot-orepl" id="tab-orepl">Ore P&amp;L tracker</button>
+              <button role="tab" aria-selected="false" aria-controls="shot-returns" id="tab-returns" tabindex="-1">Returns</button>
               <button role="tab" aria-selected="false" aria-controls="shot-bike" id="tab-bike" tabindex="-1">Bike demand</button>
               <button role="tab" aria-selected="false" aria-controls="shot-digit" id="tab-digit" tabindex="-1">Digit PCA app</button>
               <button role="tab" aria-selected="false" aria-controls="shot-diffusion" id="tab-diffusion" tabindex="-1">Diffusion lab</button>
               <button role="tab" aria-selected="false" aria-controls="shot-metallo" id="tab-metallo" tabindex="-1">Metallography lab</button>
               <button role="tab" aria-selected="false" aria-controls="shot-hyst" id="tab-hyst" tabindex="-1">Hysteresis lab</button>
             </div>
-            <figure class="shot" id="shot-returns" role="tabpanel" aria-labelledby="tab-returns">
-              <img src="assets/returns-dashboard.webp" width="1600" height="1244" decoding="async" alt="Returns dashboard: market excess return chart, adjusted R² by industry and a nested F test of macro variables.">
+            <figure class="shot shot--gif" id="shot-orepl" role="tabpanel" aria-labelledby="tab-orepl">
+              <img src="assets/gifs/ore-pl-tracker.webp" width="1100" height="700" decoding="async" alt="Animated demo of my Excel VBA ore P&amp;L tool: the daily iron-ore price feeds price-on-grade, the cost structure, gross profit and a break-even chart, with suppliers compared.">
             </figure>
-            <figure class="shot shot--gif" id="shot-orepl" role="tabpanel" aria-labelledby="tab-orepl" hidden>
-              <img src="assets/gifs/ore-pl-tracker.webp" width="1100" height="700" loading="lazy" decoding="async" alt="Animated demo of my Excel VBA ore P&amp;L tool: the daily iron-ore price feeds price-on-grade, the cost structure, gross profit and a break-even chart, with suppliers compared.">
+            <figure class="shot" id="shot-returns" role="tabpanel" aria-labelledby="tab-returns" hidden>
+              <img src="assets/returns-dashboard.webp" width="1600" height="1244" loading="lazy" decoding="async" alt="Returns dashboard: market excess return chart, adjusted R² by industry and a nested F test of macro variables.">
             </figure>
             <figure class="shot" id="shot-bike" role="tabpanel" aria-labelledby="tab-bike" hidden>
               <img src="assets/bike-dashboard.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Bike demand dashboard: total rentals, monthly rentals for 2012, rental composition and share by season.">
