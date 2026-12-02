@@ -640,3 +640,11 @@ main { padding-top: 56px; }
 .donate__qr img { width: 100%; height: auto; display: block; }
 @media (max-width: 860px) { .donate { grid-template-columns: 1fr; } .donate__qrbox { max-width: 300px; justify-self: center; width: 100%; } }
 @media (max-width: 560px) { .donate__ways { grid-template-columns: 1fr; } }
+
+/* ---------- Mockup showcase (top of Across my projects) ---------- */
+.showcase { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+.showcase__btn { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-alt); box-shadow: var(--shadow); }
+.showcase__btn img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s var(--ease-out); }
+@media (hover: hover) { .showcase__btn:hover img { transform: scale(1.04); } }
+.showcase h4 { margin-top: 10px; font-size: 15px; font-weight: 600; }
+@media (max-width: 1000px) { .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
