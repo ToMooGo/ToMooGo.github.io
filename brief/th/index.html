@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Brief · แบบฟอร์มข้อมูลโครงการ</title>
+<meta name="description" content="Project brief for data analysis work with Tom Thammavong.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='16' font-weight='600' fill='white' text-anchor='middle'%3ETT%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE work: a calm intake sheet from the same studio as the portfolio
+   IDEA a project brief that fills like a consultant's intake sheet, one section at a time, with the route to a Scope Sheet always visible
+   PICTURE the Data / Analysis / Idea artwork beside the welcome, then the live step rail that ticks off sections as they fill
+   COLOUR portfolio tokens: near-white ground, ink #1d1d1f, blue #1f6feb leads, green #12a37f marks done; navy night
+   TYPE system SF Pro / Inter stack, as on the portfolio
+   LAYOUT laptop: welcome left, artwork right; below, step rail left and the current section right. phone: welcome, artwork, slim sticky progress, questions */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#141a2e);--surface:light-dark(#fff,rgba(255,255,255,.06));--ink:light-dark(#1d1d1f,#f3f5fb);--mut:light-dark(#6e6e73,#a9b0c4);--line:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.14));--acc:light-dark(#1f6feb,#4c8dff);--ok:light-dark(#12a37f,#2fd4a7);--tint:light-dark(#eef4ff,rgba(76,141,255,.14));--err:light-dark(#d1242f,#ff7b72);--shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.14)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1100px 720px at 8% -6%,color-mix(in srgb,var(--acc) 12%,transparent),transparent 62%),radial-gradient(900px 640px at 100% 30%,color-mix(in srgb,var(--ok) 9%,transparent),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,"Noto Sans Thai","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--acc)}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:15px}
+.lang{display:flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}
+.lang a{white-space:nowrap;font-size:15px;font-weight:600;text-decoration:none;color:var(--mut);padding:7px 16px;border-radius:999px;min-width:56px;text-align:center}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:var(--acc);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'i a' 'i r';column-gap:clamp(24px,4vw,56px);row-gap:16px;align-items:start;padding-block:clamp(16px,3vw,40px) clamp(28px,4vw,56px)}
+.hero h1{grid-area:t}
+.intro{grid-area:i}
+.art{grid-area:a}
+.route{grid-area:r}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 0 8px;font-weight:700}
+.intro p{margin:0 0 12px;color:var(--mut);max-width:62ch}
+.intro strong{display:block;color:var(--ink);font-size:17px;margin-top:6px}
+.art{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1004/449;background:#0b1450}
+.art img{width:100%;height:100%;object-fit:cover}
+.route{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.route li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.35}
+.route b{display:block;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
+.sheet{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:64px}
+.rail{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.rail h3{font-size:15px;margin:0 0 4px}
+.rail .pct{font-size:14px;color:var(--mut);margin:0 0 12px}
+.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.meter span{display:block;height:100%;background:var(--ok);transition:width .4s}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rail button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:12px;font-size:15px;cursor:pointer;color:var(--ink)}
+.rail button:disabled{cursor:default;color:var(--mut)}
+.rail button:not(:disabled):hover{background:var(--tint)}
+.rail button:focus-visible{outline:2px solid var(--acc)}
+.rail li.cur button{background:var(--tint);font-weight:600}
+.rail i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;font-size:13px;font-weight:600}
+.rail li.cur i{border-color:var(--acc);color:var(--acc)}
+.rail li.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail .save{font-size:13px;color:var(--mut);margin:14px 0 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3.4vw,40px);box-shadow:var(--shadow)}
+.step{font-size:15px;color:var(--acc);font-weight:600;margin:0 0 4px}
+.sec{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 8px;font-size:16px}
+.sub{font-size:20px;letter-spacing:-.01em;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.q{padding:22px 0 0;scroll-margin-top:90px}
+.qt{display:block;font-weight:600;margin:0 0 4px;font-size:17px}
+.qt .n{color:var(--mut);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums}
+.star{color:var(--err)}
+.opt-tag{color:var(--mut);font-weight:400;font-size:14px}
+.help{color:var(--mut);font-size:15px;margin:0 0 10px}
+input[type=text],input[type=email],input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;margin-top:6px}
+input[type=date],select{max-width:340px}
+textarea{resize:vertical;min-height:96px;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin-top:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-size:16px;line-height:1.35;min-height:48px}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.opt:has(input:checked){border-color:var(--acc);background:var(--tint)}
+.opt input[type=radio],.opt input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px;margin:1px 0 0;flex:none}
+.opt.other{grid-column:1/-1;flex-wrap:wrap;align-items:center}
+.opt.other input[type=text]{margin:0;flex:1 1 220px;padding:8px 12px}
+.scale{display:grid;grid-template-columns:auto repeat(5,minmax(44px,64px)) auto;gap:8px;align-items:center;margin-top:10px}
+.scale .lab{font-size:14px;color:var(--mut)}
+.scale label{display:grid;place-items:center;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}
+.scale label:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.emsg{display:none;color:var(--err);font-size:15px;margin-top:8px}
+.q.bad .emsg{display:block}
+.q.bad input,.q.bad select,.q.bad textarea,.q.bad .opt{border-color:var(--err)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:13px 26px;background:var(--acc);color:#fff;cursor:pointer;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.clear{margin-left:auto;font:inherit;font-size:14px;background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;padding:10px 0}
+.foot{font-size:13px;color:var(--mut);margin:18px 0 0}
+.sending{opacity:.6;pointer-events:none}
+.done{text-align:left;padding:clamp(28px,5vw,56px)}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:28px;margin-bottom:16px}
+.done ol{padding-left:20px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mut)}
+@media(max-width:860px){.sheet{grid-template-columns:minmax(0,1fr)}.rail{top:0;z-index:5;border-radius:0 0 16px 16px;padding:12px 16px;margin-inline:calc(-1*max(5vw,16px))}.rail ol,.rail .save{display:none}.rail .meter{margin:6px 0 0}.rail h3{font-size:14px}.rail .pct{margin:0;font-size:13px}.rail .head{display:flex;justify-content:space-between;gap:12px}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'t' 'a' 'i' 'r'}.route{grid-template-columns:minmax(0,1fr)}.route li{display:flex;gap:12px;align-items:baseline}}
+@media(max-width:520px){.brand span{font-size:15px}.lang a{font-size:14px;padding:6px 12px;min-width:48px}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.scale .lab{grid-row:2;font-size:13px}.scale .lab:first-child{grid-column:1/3}.scale .lab:last-child{grid-column:4/6;text-align:right}.clear{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.meter span{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" id="home" href="/"><b>TT</b><span>Tom Thammavong</span></a><nav class="lang" id="switch" aria-label="Language"></nav></header>
+  <section class="hero" id="hero"></section>
+  <main class="sheet"><aside class="rail" id="rail" aria-label="Progress"></aside><div class="panel" id="app" aria-live="polite"></div></main>
+</div>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+{
+const S = {"formId": "1FAIpQLSejtI_UeT6Qe0SDuiaZZjXGLck6-rqgFHxPNAU5ekySu_dksw", "lang": "th", "title": "Client Brief · แบบฟอร์มข้อมูลโครงการ", "intro": "About 10 minutes. Your answers help me prepare a free 15-minute call and a fixed-price Scope Sheet. Please don't send any data yet.\nใช้เวลาประมาณ 10 นาที คำตอบของคุณช่วยให้เตรียมการคุยฟรี 15 นาทีและใบกำหนดขอบเขตงานราคาคงที่ ยังไม่ต้องส่งข้อมูลจริงมานะครับ", "entries": {"name": 1980991854, "phone": 969714610, "Q01": 1447285056, "Q02": 1955830758, "Q03": 405984569, "Q04": 970340429, "Q05": 650305709, "Q06": 806503713, "Q07": 874167451, "Q08": 11628032, "Q09": 609967150, "Q10": 1448137195, "Q11": 1531078831, "Q12": 1323895184, "Q13": 908474677, "Q14": 415118735, "Q15": 1253953024, "Q16": 168451934, "Q17": 35648747, "Q18": 1843033202, "Q19": 1236564002, "Q20": 1134287998, "Q21": 631849160, "Q22": 654180983, "Q23": 123277569, "Q24": 929660774, "Q25": 798583459, "Q26": 2141823125, "Q27": 230306419, "Q28": 800615660, "Q29": 1407709956}, "pages": [{"title": null, "items": [{"id": "name", "type": "short", "title": "Name and company", "help": "ชื่อและบริษัท", "required": true}, {"id": "phone", "type": "short", "title": "Phone or LINE ID (optional)", "help": "เบอร์โทรหรือไลน์ไอดี", "required": false}, {"type": "header", "title": "A. Your goal · เป้าหมายของคุณ"}, {"id": "Q01", "type": "paragraph", "title": "Q01. What decision will you make with the result?", "help": "คุณจะใช้ผลวิเคราะห์นี้ตัดสินใจเรื่องอะไร?\nExample: whether to stop selling our three slowest products.", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q02", "type": "radio", "title": "Q02. What kind of project is this?", "help": "งานนี้เป็นงานประเภทไหน?", "required": true, "options": ["Sales / revenue analysis", "Customer analysis (who buys, who leaves)", "Survey analysis", "Marketing or campaign results", "Operations / inventory", "Forecasting", "Did a change work? (A/B test, before vs after)", "Research or measurement data"], "other": true, "exact": 0}, {"id": "Q03", "type": "multi", "title": "Q03. Who will read the result? (tick all that apply)", "help": "ใครจะเป็นคนอ่านผลงาน? (เลือกได้หลายข้อ)", "required": true, "options": ["Owner / CEO", "Director or board", "Manager", "My team", "Investors or lenders", "Customers or the public", "Researchers / reviewers"], "other": false, "exact": 0}, {"id": "Q04", "type": "paragraph", "title": "Q04. What would a useful finding look like? Give one example.", "help": "ผลลัพธ์แบบไหนที่จะทำให้งานนี้คุ้มค่า? ยกตัวอย่างหนึ่งข้อ\nExample: knowing which customer group spends the most per order.", "required": false, "options": [], "other": false, "exact": 0}, {"id": "Q05", "type": "scale", "title": "Q05. How urgent is this for you?", "help": "งานนี้เร่งด่วนแค่ไหน?", "required": true, "options": [], "other": false, "exact": 0, "scale": {"min": 1, "max": 5, "low": "Nice to have", "high": "Needed now"}}]}, {"title": "B. Your business · ธุรกิจของคุณ", "items": [{"id": "Q06", "type": "radio", "title": "Q06. Which industry are you in?", "help": "ธุรกิจของคุณอยู่ในอุตสาหกรรมไหน?", "required": true, "options": ["Retail / e-commerce", "Food & beverage", "Manufacturing", "Healthcare", "Education", "Finance / insurance", "Real estate", "Tourism / hospitality", "Technology / startup", "NGO / research / government"], "other": true, "exact": 0}, {"id": "Q07", "type": "radio", "title": "Q07. How many people work in your organisation?", "help": "องค์กรของคุณมีพนักงานกี่คน?", "required": true, "options": ["1–5", "6–50", "51–200", "More than 200"], "other": false, "exact": 0}, {"id": "Q08", "type": "multi", "title": "Q08. Which tools do you use for reports today? (tick all that apply)", "help": "ปัจจุบันใช้เครื่องมืออะไรทำรายงาน? (เลือกได้หลายข้อ)", "required": false, "options": ["Excel", "Google Sheets", "Power BI", "Tableau", "Looker Studio", "Python / R", "Nothing yet"], "other": false, "exact": 0}]}, {"title": "C. Your data · ข้อมูลของคุณ", "items": [{"id": "Q09", "type": "multi", "title": "Q09. Where is your data? (tick all that apply)", "help": "ข้อมูลของคุณเก็บอยู่ที่ไหน? (เลือกได้หลายข้อ)", "required": true, "options": ["Excel files", "Google Sheets", "POS system", "Shopee / Lazada / TikTok Shop export", "Website or Google Analytics", "Database (SQL)", "Survey tool (Google Forms, etc.)", "Sensors / machines", "Paper records", "Not sure"], "other": false, "exact": 0}, {"id": "Q10", "type": "dropdown", "title": "Q10. Roughly how many rows of data?", "help": "ข้อมูลมีประมาณกี่แถว?", "required": true, "options": ["Under 1,000", "1,000–10,000", "10,000–100,000", "100,000–1 million", "Over 1 million", "Not sure"], "other": false, "exact": 0}, {"id": "Q11", "type": "dropdown", "title": "Q11. How much time does the data cover?", "help": "ข้อมูลครอบคลุมช่วงเวลานานแค่ไหน?", "required": true, "options": ["Less than 3 months", "3–12 months", "1–3 years", "More than 3 years", "Not sure"], "other": false, "exact": 0}, {"id": "Q12", "type": "scale", "title": "Q12. How clean is your data?", "help": "ข้อมูลของคุณสะอาดแค่ไหน?", "required": true, "options": [], "other": false, "exact": 0, "scale": {"min": 1, "max": 5, "low": "Very messy", "high": "Ready to use"}}, {"id": "Q13", "type": "multi", "title": "Q13. Does the data include any personal data? (tick all that apply)", "help": "ข้อมูลมีข้อมูลส่วนบุคคลไหม? (เลือกได้หลายข้อ)\nIf any are ticked, we sign a short PDPA data-processing agreement and you send only the columns the analysis needs.", "required": true, "options": ["Names", "Phone numbers", "Emails", "ID card / passport numbers", "Addresses", "Health information", "None of these", "Not sure"], "other": false, "exact": 0}, {"id": "Q14", "type": "radio", "title": "Q14. How would you like to share the data?", "help": "ต้องการส่งข้อมูลให้ทางไหน?\nPlease don't send data until the Scope Sheet is signed.", "required": true, "options": ["Shared Google Drive folder", "Shared OneDrive / SharePoint folder", "Read-only database access"], "other": true, "exact": 0}, {"id": "Q15", "type": "paragraph", "title": "Q15. Who in your team knows the data best, and can they answer 2–3 short questions?", "help": "ใครในทีมรู้จักข้อมูลดีที่สุด และตอบคำถามสั้นๆ 2–3 ข้อได้ไหม?", "required": false, "options": [], "other": false, "exact": 0}]}, {"title": "D. Your questions · คำถามที่อยากได้คำตอบ", "items": [{"id": "Q16", "type": "paragraph", "title": "Q16. What are the 1–3 questions you most want answered?", "help": "คำถาม 1–3 ข้อที่สำคัญที่สุดคืออะไร?\nEach one becomes a slide in your deck. Example: which product categories grew this year?", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q17", "type": "multi", "title": "Q17. What kind of analysis interests you? (tick all that apply)", "help": "สนใจการวิเคราะห์แบบไหน? (เลือกได้หลายข้อ)", "required": false, "options": ["See trends over time", "Compare groups (branches, products, customers)", "Find what drives a result", "Forecast the next months", "Group customers into segments", "Test whether a change worked", "Check if a survey or measurement is reliable", "Not sure — please advise"], "other": false, "exact": 0}, {"id": "Q18", "type": "radio", "title": "Q18. Has anyone analysed this before?", "help": "เคยมีใครวิเคราะห์เรื่องนี้มาก่อนไหม?\nIf yes: what did they find, and can I see the file?", "required": false, "options": ["Yes", "No"], "other": false, "exact": 0}]}, {"title": "E. Delivery, timing and budget · การส่งมอบ เวลา และงบประมาณ", "items": [{"id": "Q19", "type": "multi", "title": "Q19. What do you need delivered? (tick all that apply)", "help": "ต้องการผลงานรูปแบบไหน? (เลือกได้หลายข้อ)", "required": true, "options": ["1-page executive summary", "Slide deck (PowerPoint + PDF)", "Full written report", "Re-runnable code (Python notebooks)", "Cleaned data + data dictionary", "Simple dashboard", "Handover call"], "other": false, "exact": 0}, {"id": "Q20", "type": "radio", "title": "Q20. Which language?", "help": "ต้องการภาษาไหน?", "required": true, "options": ["Thai", "English", "Both"], "other": false, "exact": 0}, {"id": "Q21", "type": "radio", "title": "Q21. Which slide style suits your audience?", "help": "สไตล์สไลด์แบบไหนเหมาะกับผู้ฟัง?", "required": false, "options": ["Formal corporate", "Simple and clean", "Visual storytelling", "Match our company template"], "other": false, "exact": 0}, {"id": "Q22", "type": "date", "title": "Q22. When do you need the final result?", "help": "ต้องการผลงานฉบับสุดท้ายวันไหน?\nIs it for a meeting? If so, the meeting date:", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q23", "type": "dropdown", "title": "Q23. What budget range do you have in mind?", "help": "งบประมาณที่ตั้งไว้ประมาณเท่าไหร่?", "required": true, "options": ["Under ฿3,500", "฿3,500–5,000 (Quick Insight)", "฿9,000–15,000 (Stakeholder Pack)", "฿20,000–35,000 (Decision Pack)", "Above ฿35,000", "Not sure — please advise"], "other": false, "exact": 0}, {"id": "Q24", "type": "radio", "title": "Q24. After delivery, what do you need?", "help": "หลังส่งมอบ ต้องการอะไรต่อ?", "required": false, "options": ["One-off project", "Monthly or quarterly updates", "Train my team to re-run it", "Not sure yet"], "other": false, "exact": 0}]}, {"title": "F. Working together · การทำงานร่วมกัน", "items": [{"id": "Q25", "type": "paragraph", "title": "Q25. Who approves the work?", "help": "ใครเป็นผู้อนุมัติผลงาน?", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q26", "type": "radio", "title": "Q26. How many review rounds do you expect?", "help": "คาดว่าจะต้องแก้ไขกี่รอบ?", "required": false, "options": ["1 round", "2 rounds", "More than 2 (extra rounds are quoted separately)"], "other": false, "exact": 0}, {"id": "Q27", "type": "multi", "title": "Q27. How should we keep in touch? (tick all that apply)", "help": "ติดต่อกันทางไหนสะดวก? (เลือกได้หลายข้อ)", "required": true, "options": ["Email", "LINE", "Video call", "Phone"], "other": false, "exact": 0}, {"id": "Q28", "type": "radio", "title": "Q28. How did you hear about me?", "help": "รู้จักเราจากช่องทางไหน?", "required": false, "options": ["Fastwork", "Upwork", "Fiverr", "LinkedIn", "Facebook", "Brochure", "Friend / referral"], "other": true, "exact": 0}, {"id": "Q29", "type": "multi", "title": "Q29. Confirmation", "help": "การยืนยัน", "required": true, "options": ["I have the right to share this data for this project.", "I understand that data will be deleted or returned within 7 days of sign-off."], "other": false, "exact": 2}]}], "switch": ["../", "English only"], "banner": "/assets/brief-banner.webp", "introCard": false, "home": "https://tomoogo.github.io/"};
+const TH = S.lang === 'th';
+const T = TH ? {
+  next:'Next · ถัดไป', back:'Back · ย้อนกลับ', submit:'Send my brief · ส่งข้อมูล', clear:'Clear all answers · ล้างคำตอบ',
+  email:'Email · อีเมล', step:(a,b)=>'Step '+a+' of '+b+' · ขั้นที่ '+a+'/'+b, optional:'optional · ไม่บังคับ', choose:'Choose · เลือก', other:'Other · อื่นๆ', otherPh:'Please write it here · ระบุ',
+  must:'Please answer this question · ข้อนี้จำเป็นต้องตอบ', badEmail:'Please enter a valid email · กรุณากรอกอีเมลให้ถูกต้อง',
+  exact:n=>'Please tick all '+n+' boxes · กรุณาเลือกทั้ง '+n+' ข้อ', otherMissing:'Please write your "Other" answer · กรุณาระบุคำตอบ "อื่นๆ"',
+  doneT:'Thank you, your brief is in · ได้รับข้อมูลแล้ว ขอบคุณครับ', again:'Fill in another brief · กรอกอีกครั้ง',
+  next3:['I read your brief and reply within 24 hours on working days. · อ่านและตอบกลับภายใน 24 ชั่วโมงในวันทำการ','We have a free 15-minute call. · โทรคุยฟรี 15 นาที','You get a fixed-price Scope Sheet before any work starts. · ได้รับ Scope Sheet ราคาคงที่ก่อนเริ่มงาน'],
+  fail:'Could not send. Please check your connection and try again. · ส่งไม่สำเร็จ กรุณาลองอีกครั้ง', confirmClear:'Clear all answers? · ล้างคำตอบทั้งหมด?',
+  progress:'Your brief · ความคืบหน้า', answered:(a,b)=>a+' of '+b+' required answered', saved:'Answers stay on this device until you send them. · คำตอบถูกเก็บไว้ในเครื่องนี้จนกว่าจะส่ง',
+  route:[['10 min','Fill in this brief · กรอกข้อมูล'],['15 min','Free call · โทรคุยฟรี'],['Fixed','Price in a Scope Sheet · ราคาคงที่']],
+  foot:'Answers are sent securely to Google Forms. Never send passwords or customer data here. · ห้ามส่งรหัสผ่านหรือข้อมูลลูกค้าในแบบฟอร์มนี้'
+} : {
+  next:'Next', back:'Back', submit:'Send my brief', clear:'Clear all answers', email:'Email', step:(a,b)=>'Step '+a+' of '+b,
+  optional:'optional', choose:'Choose one', other:'Other', otherPh:'Please write it here',
+  must:'Please answer this question', badEmail:'Please enter a valid email', exact:n=>'Please tick all '+n+' boxes',
+  otherMissing:'Please write your "Other" answer', doneT:'Thank you, your brief is in', again:'Fill in another brief',
+  next3:['I read your brief and reply within 24 hours on working days.','We have a free 15-minute call to check the details.','You get a fixed-price Scope Sheet before any work starts.'],
+  fail:'Could not send. Please check your connection and try again.', confirmClear:'Clear all answers?',
+  progress:'Your brief', answered:(a,b)=>a+' of '+b+' required answered', saved:'Answers stay on this device until you send them.',
+  route:[['10 min','Fill in this brief'],['15 min','Free call to talk it through'],['Fixed','Price in a Scope Sheet']],
+  foot:'Answers are sent securely to Google Forms. Never send passwords or customer data here.'
+};
+const $ = id => document.getElementById(id);
+const app = $('app'), rail = $('rail');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip = t => String(t || '').replace(/^[A-F]\.\s*/, '');
+const P = S.pages, N = P.length;
+const pageName = i => strip(P[i].title || (P[i].items.find(it => it.type === 'header') || {}).title || '');
+const STORE = 'brief-' + S.formId;
+let A = {}, page = 0, reached = 0;
+try { const o = JSON.parse(sessionStorage.getItem(STORE) || '{}'); A = o.A || {}; page = o.page || 0; reached = o.reached || 0; } catch (e) {}
+const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({A, page, reached})); } catch (e) {} };
+
+$('home').href = S.home; $('switch').innerHTML = TH ? '<a href="'+esc(S.switch[0])+'" lang="en">EN</a><a href="./" aria-current="page" lang="th">ไทย</a>' : '<a href="./" aria-current="page" lang="en">EN</a><a href="'+esc(S.switch[0])+'" lang="th">ไทย</a>';
+$('foot').textContent = T.foot;
+const paras = S.intro.split(/\n\s*\n/).map(p => { const l = p.split('\n'); return l.length > 1 && l[0].length < 40 ? '<p><strong>'+esc(l[0])+'</strong>'+esc(l.slice(1).join(' '))+'</p>' : '<p>'+esc(p)+'</p>'; }).join('');
+$('hero').innerHTML = '<h1>'+esc(S.title)+'</h1><div class="intro">'+paras+'</div><ol class="route">' +
+  T.route.map(r => '<li><b>'+esc(r[0])+'</b>'+esc(r[1])+'</li>').join('') + '</ol>' +
+  '<div class="art"><img src="'+esc(S.banner)+'" alt="Data, analysis and idea illustration" width="1004" height="449"></div>';
+
+const qs = i => P[i].items.filter(it => it.type !== 'header');
+const filled = it => { const v = A[it.id]; return it.type === 'radio' || it.type === 'multi' ? !!(v && v.sel && v.sel.length) : !!v; };
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '');
+function pageDone(i) { return qs(i).every(it => !it.required || filled(it)) && (i > 0 || isEmail(A.email)); }
+
+function drawRail() {
+  let req = 1, got = isEmail(A.email) ? 1 : 0;
+  P.forEach((p, i) => qs(i).forEach(it => { if (it.required) { req++; if (filled(it)) got++; } }));
+  rail.innerHTML = '<div class="head"><h3>'+esc(T.progress)+'</h3><p class="pct">'+esc(T.step(page+1, N))+' · '+esc(pageName(page))+'</p></div>' +
+    '<div class="meter"><span style="width:'+Math.round(got/req*100)+'%"></span></div><p class="pct">'+esc(T.answered(got, req))+'</p><ol>' +
+    P.map((p, i) => '<li class="'+(i===page?'cur ':'')+(i!==page&&i<=reached&&pageDone(i)?'ok':'')+'"><button type="button" data-go="'+i+'"'+(i>reached?' disabled':'')+'><i>'+(i!==page&&i<=reached&&pageDone(i)?'✓':i+1)+'</i>'+esc(pageName(i))+'</button></li>').join('') +
+    '</ol><p class="save">'+esc(T.saved)+'</p>';
+}
+
+let qn = 0;
+function field(it) {
+  const id = it.id, v = A[it.id];
+  if (it.type === 'short') return '<input type="text" id="f-'+id+'" data-q="'+id+'" value="'+esc(v||'')+'"'+(id==='name'?' autocomplete="organization"':id==='phone'?' autocomplete="tel"':'')+'>';
+  if (it.type === 'paragraph') return '<textarea id="f-'+id+'" data-q="'+id+'" rows="3">'+esc(v||'')+'</textarea>';
+  if (it.type === 'date') return '<input type="date" id="f-'+id+'" data-q="'+id+'" value="'+esc(v||'')+'">';
+  if (it.type === 'dropdown') return '<select id="f-'+id+'" data-q="'+id+'"><option value="">'+esc(T.choose)+'</option>' + it.options.map(o => '<option'+(v===o?' selected':'')+'>'+esc(o)+'</option>').join('') + '</select>';
+  if (it.type === 'scale') { const s = it.scale; let b = ''; for (let i = s.min; i <= s.max; i++) b += '<label><input type="radio" name="'+id+'" value="'+i+'"'+(String(v)===String(i)?' checked':'')+'>'+i+'</label>'; return '<div class="scale" role="radiogroup"><span class="lab">'+esc(s.low)+'</span>'+b+'<span class="lab">'+esc(s.high)+'</span></div>'; }
+  const kind = it.type === 'radio' ? 'radio' : 'checkbox', sel = [].concat(v && v.sel || []);
+  let f = it.options.map(o => '<label class="opt"><input type="'+kind+'" name="'+id+'" value="'+esc(o)+'"'+(sel.includes(o)?' checked':'')+'><span>'+esc(o)+'</span></label>').join('');
+  if (it.other) f += '<label class="opt other"><input type="'+kind+'" name="'+id+'" value="__other_option__"'+(sel.includes('__other_option__')?' checked':'')+'><span>'+esc(T.other)+'</span><input type="text" data-other="'+id+'" value="'+esc(v && v.other || '')+'" placeholder="'+esc(T.otherPh)+'" aria-label="'+esc(T.other)+'"></label>';
+  return '<div class="opts">'+f+'</div>';
+}
+function q(it) {
+  if (it.type === 'header') return qn++ ? '<h3 class="sub">'+esc(strip(it.title))+'</h3>' : '';
+  const m = /^(Q\d+)\.\s*(.*)$/.exec(it.title), lab = m ? '<span class="n">'+m[1].slice(1)+'</span>'+esc(m[2]) : esc(it.title);
+  const tag = /optional|ไม่บังคับ/i.test(it.title) ? '' : it.required ? ' <span class="star" aria-hidden="true">*</span>' : ' <span class="opt-tag">('+esc(T.optional)+')</span>';
+  const forId = ['short','paragraph','date','dropdown'].includes(it.type) ? ' for="f-'+it.id+'"' : '';
+  return '<div class="q" id="c-'+it.id+'"><label class="qt"'+forId+'>'+lab+tag+'</label>'+(it.help?'<p class="help">'+esc(it.help)+'</p>':'')+field(it)+'<div class="emsg" role="alert"></div></div>';
+}
+
+function render(scroll) {
+  const p = P[page]; qn = 0;
+  let h = '<p class="step">'+esc(T.step(page+1, N))+'</p><h2 class="sec">'+esc(page === 0 ? (TH ? 'About you · เกี่ยวกับคุณ' : 'About you') : pageName(page))+'</h2>';
+  if (page === 0) h += '<div class="q" id="c-email"><label class="qt" for="f-email">'+esc(T.email)+' <span class="star" aria-hidden="true">*</span></label><input type="email" id="f-email" data-q="email" value="'+esc(A.email||'')+'" autocomplete="email"><div class="emsg" role="alert"></div></div>';
+  h += p.items.map(q).join('');
+  h += '<div class="nav">'+(page>0?'<button class="btn ghost" data-act="back">'+esc(T.back)+'</button>':'')+'<button class="btn" data-act="'+(page<N-1?'next':'submit')+'">'+esc(page<N-1?T.next+' →':T.submit)+'</button><button class="clear" data-act="clear">'+esc(T.clear)+'</button></div>';
+  app.innerHTML = h; drawRail(); save();
+  if (scroll) app.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function collect() {
+  app.querySelectorAll('[data-q]').forEach(e => { A[e.dataset.q] = e.value.trim(); });
+  for (const it of qs(page)) {
+    if (!['radio','multi','scale'].includes(it.type)) continue;
+    const sel = [...app.querySelectorAll('input[name="'+it.id+'"]:checked')].map(e => e.value);
+    if (it.type === 'scale') A[it.id] = sel[0] || '';
+    else { const o = app.querySelector('[data-other="'+it.id+'"]'); A[it.id] = {sel, other: o ? o.value.trim() : ''}; }
+  }
+  save();
+}
+function validate() {
+  app.querySelectorAll('.q.bad').forEach(c => c.classList.remove('bad'));
+  let first = null;
+  const mark = (id, m) => { const c = $('c-'+id); if (!c) return; c.classList.add('bad'); c.querySelector('.emsg').textContent = m; first = first || c; };
+  if (page === 0 && !isEmail(A.email)) mark('email', A.email ? T.badEmail : T.must);
+  for (const it of qs(page)) {
+    const v = A[it.id];
+    if (it.type === 'radio' || it.type === 'multi') {
+      const sel = v ? v.sel : [];
+      if (it.required && !sel.length) mark(it.id, T.must);
+      else if (it.exact && (sel.length || it.required) && sel.length !== it.exact) mark(it.id, T.exact(it.exact));
+      else if (sel.includes('__other_option__') && !v.other) mark(it.id, T.otherMissing);
+    } else if (it.required && !v) mark(it.id, T.must);
+  }
+  if (first) { first.scrollIntoView({behavior: 'smooth', block: 'center'}); const f = first.querySelector('input,select,textarea'); if (f) f.focus({preventScroll: true}); }
+  return !first;
+}
+function body() {
+  const b = new URLSearchParams(), E = S.entries;
+  b.append('emailAddress', A.email);
+  for (const p of P) for (const it of p.items) {
+    if (it.type === 'header') continue;
+    const key = 'entry.' + E[it.id], v = A[it.id];
+    if (it.type === 'radio' || it.type === 'multi') {
+      if (!v) continue;
+      v.sel.forEach(s => b.append(key, s));
+      if (v.sel.includes('__other_option__')) b.append(key + '.other_option_response', v.other);
+    } else if (it.type === 'date') {
+      if (v) { const [y, m, d] = v.split('-'); b.append(key+'_year', y); b.append(key+'_month', String(+m)); b.append(key+'_day', String(+d)); }
+    } else if (v) b.append(key, v);
+  }
+  b.append('pageHistory', P.map((_, i) => i).join(','));
+  b.append('fvv', '1');
+  return b;
+}
+async function submit() {
+  app.classList.add('sending');
+  try {
+    await fetch('https://docs.google.com/forms/d/e/' + S.formId + '/formResponse', {method: 'POST', mode: 'no-cors', body: body()});
+    A = {}; page = 0; reached = 0; save();
+    app.innerHTML = '<div class="done"><div class="tick" aria-hidden="true">✓</div><h2 class="sec">'+esc(T.doneT)+'</h2><ol>'+T.next3.map(x => '<li>'+esc(x)+'</li>').join('')+'</ol><p><a href="" data-act="again">'+esc(T.again)+'</a></p></div>';
+    rail.hidden = true; app.scrollIntoView({behavior: 'smooth', block: 'start'});
+  } catch (e) {
+    const d = document.createElement('p'); d.className = 'emsg'; d.style.display = 'block'; d.textContent = T.fail; app.querySelector('.nav').before(d);
+  } finally { app.classList.remove('sending'); }
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { collect(); const to = +g.dataset.go; if (to > page && !validate()) return; page = to; render(true); return; }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  e.preventDefault();
+  const act = a.dataset.act;
+  if (act === 'again') { rail.hidden = false; render(true); return; }
+  if (act === 'clear') { if (confirm(T.confirmClear)) { A = {}; page = 0; reached = 0; render(true); } return; }
+  collect();
+  if (act === 'back') { page--; render(true); return; }
+  if (!validate()) return;
+  if (act === 'next') { page++; reached = Math.max(reached, page); render(true); }
+  else if (act === 'submit') submit();
+});
+app.addEventListener('input', e => {
+  if (e.target.dataset.other !== undefined && e.target.value) { const r = e.target.closest('label').querySelector('input[value="__other_option__"]'); if (r) r.checked = true; }
+  const c = e.target.closest('.q.bad'); if (c) c.classList.remove('bad');
+  collect(); drawRail();
+});
+app.addEventListener('change', () => { collect(); drawRail(); });
+render(false);
+}
+</script>
+</body>
+</html>
