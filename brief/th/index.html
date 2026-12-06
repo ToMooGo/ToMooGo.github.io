@@ -42,6 +42,9 @@ h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;marg
 .route{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .route li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.35}
 .route b{display:block;font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
+.flow{margin:0 0 clamp(28px,4vw,48px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(12px,2vw,20px);box-shadow:var(--shadow)}
+.flow img{width:100%;height:auto;border-radius:12px}
+.flow figcaption{font-size:15px;color:#6e6e73;margin-top:10px}
 .sheet{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:64px}
 .rail{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
 .rail h3{font-size:15px;margin:0 0 4px}
@@ -110,6 +113,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:
 <div class="wrap">
   <header class="top"><a class="brand" id="home" href="/"><b>TT</b><span>Tom Thammavong</span></a><nav class="lang" id="switch" aria-label="Language"></nav></header>
   <section class="hero" id="hero"></section>
+  <figure class="flow" id="flow"><img src="/assets/data-pipeline.gif" alt="Data pipeline: collect, ingest, store, compute and use" width="1000" height="447" loading="lazy"><figcaption id="flowcap"></figcaption></figure>
   <main class="sheet"><aside class="rail" id="rail" aria-label="Progress"></aside><div class="panel" id="app" aria-live="polite"></div></main>
 </div>
 <footer><div class="wrap" id="foot"></div></footer>
@@ -127,7 +131,8 @@ const T = TH ? {
   fail:'Could not send. Please check your connection and try again. · ส่งไม่สำเร็จ กรุณาลองอีกครั้ง', confirmClear:'Clear all answers? · ล้างคำตอบทั้งหมด?',
   progress:'Your brief · ความคืบหน้า', answered:(a,b)=>a+' of '+b+' required answered', saved:'Answers stay on this device until you send them. · คำตอบถูกเก็บไว้ในเครื่องนี้จนกว่าจะส่ง',
   route:[['10 min','Fill in this brief · กรอกข้อมูล'],['15 min','Free call · โทรคุยฟรี'],['Fixed','Price in a Scope Sheet · ราคาคงที่']],
-  foot:'Answers are sent securely to Google Forms. Never send passwords or customer data here. · ห้ามส่งรหัสผ่านหรือข้อมูลลูกค้าในแบบฟอร์มนี้'
+  foot:'Answers are sent securely to Google Forms. Never send passwords or customer data here. · ห้ามส่งรหัสผ่านหรือข้อมูลลูกค้าในแบบฟอร์มนี้',
+  flow:'How your data travels · เส้นทางของข้อมูล: จากที่เก็บในวันนี้ สู่คำตอบที่ทีมของคุณนำไปใช้ได้'
 } : {
   next:'Next', back:'Back', submit:'Send my brief', clear:'Clear all answers', email:'Email', step:(a,b)=>'Step '+a+' of '+b,
   optional:'optional', choose:'Choose one', other:'Other', otherPh:'Please write it here',
@@ -137,7 +142,8 @@ const T = TH ? {
   fail:'Could not send. Please check your connection and try again.', confirmClear:'Clear all answers?',
   progress:'Your brief', answered:(a,b)=>a+' of '+b+' required answered', saved:'Answers stay on this device until you send them.',
   route:[['10 min','Fill in this brief'],['15 min','Free call to talk it through'],['Fixed','Price in a Scope Sheet']],
-  foot:'Answers are sent securely to Google Forms. Never send passwords or customer data here.'
+  foot:'Answers are sent securely to Google Forms. Never send passwords or customer data here.',
+  flow:'How your data travels: from where it lives today to answers your team can use.'
 };
 const $ = id => document.getElementById(id);
 const app = $('app'), rail = $('rail');
@@ -152,6 +158,7 @@ const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({A, page
 
 $('home').href = S.home; $('switch').innerHTML = TH ? '<a href="'+esc(S.switch[0])+'" lang="en">EN</a><a href="./" aria-current="page" lang="th">ไทย</a>' : '<a href="./" aria-current="page" lang="en">EN</a><a href="'+esc(S.switch[0])+'" lang="th">ไทย</a>';
 $('foot').textContent = T.foot;
+$('flowcap').textContent = T.flow;
 const paras = S.intro.split(/\n\s*\n/).map(p => { const l = p.split('\n'); return l.length > 1 && l[0].length < 40 ? '<p><strong>'+esc(l[0])+'</strong>'+esc(l.slice(1).join(' '))+'</p>' : '<p>'+esc(p)+'</p>'; }).join('');
 $('hero').innerHTML = '<h1>'+esc(S.title)+'</h1><div class="intro">'+paras+'</div><ol class="route">' +
   T.route.map(r => '<li><b>'+esc(r[0])+'</b>'+esc(r[1])+'</li>').join('') + '</ol>' +
