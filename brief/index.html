@@ -3,153 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client Brief · Tom</title>
+<title>Welcome to Your DataSci</title>
+<meta name="robots" content="noindex">
 <style>
-:root{--ink:#1d2433;--mut:#5b6476;--line:#dfe3ea;--acc:#1f6feb;--bg:#f6f7f9;--err:#b42318}
+:root{--acc:#673ab7;--acc-d:#5e35b1;--bg:#f0ebf8;--ink:#202124;--mut:#5f6368;--line:#dadce0;--err:#d93025}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;color:var(--ink);background:var(--bg)}
-main{max-width:760px;margin:0 auto;padding:32px 20px 80px}
-h1{margin:0 0 4px;font-size:28px}
-.sub{color:var(--mut);margin:0 0 24px}
-fieldset{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 20px 4px;margin:0 0 20px}
-legend{font-weight:700;font-size:18px;padding:0 6px}
-legend .th{font-weight:400;color:var(--mut);margin-left:8px;font-size:15px}
-.q{padding:16px 0;border-bottom:1px solid var(--line)}
-.q:last-child{border-bottom:0}
-.qt{font-weight:600}
-.th{color:var(--mut);font-size:14px}
-.hint{margin:6px 0 0;font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:8px}
-.star{color:var(--err)} .optl{font-weight:400;font-size:12px;color:var(--mut);margin-left:4px}
-textarea,select,input[type=date]{width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
-.opt{display:block;margin-top:6px;cursor:pointer}
-.scale{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.scale small{color:var(--mut)}
-.sc input{position:absolute;opacity:0}
-.sc span{display:inline-block;width:38px;height:38px;line-height:36px;text-align:center;border:1px solid var(--line);border-radius:50%;cursor:pointer}
-.sc input:checked+span{background:var(--acc);color:#fff;border-color:var(--acc)}
-.sc input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
-input.other{width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit}
-.err{display:none;color:var(--err);font-size:14px;margin-top:6px}
-.q.bad .err{display:block}
-.q.bad{background:#fff6f5}
-button{font:inherit;padding:10px 18px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;margin:4px 8px 4px 0}
-button.ghost{background:#fff;color:var(--acc)}
-#done{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
-#done pre{white-space:pre-wrap;background:var(--bg);padding:12px;border-radius:6px;font-size:13px;max-height:320px;overflow:auto}
-.note{font-size:13px;color:var(--mut)}
-.home{margin:0 0 16px;font-size:14px}.home a{color:var(--acc);text-decoration:none}
-@media print{button,.note{display:none}body{background:#fff}}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Roboto,"Segoe UI",Arial,"Noto Sans Thai",sans-serif}
+main{max-width:770px;margin:0 auto;padding:12px 12px 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:12px}
+.banner{display:block;width:100%;height:auto;border-radius:8px;margin-top:12px}
+.head{border-top:10px solid var(--acc);padding-top:22px}
+.head h1{font-size:32px;line-height:1.25;font-weight:400;margin:0 0 12px}
+.head .intro{white-space:pre-line;margin:0}
+.head .meta{border-top:1px solid var(--line);margin:16px -24px 0;padding:12px 24px 0;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head .req{color:var(--err)}
+.meta a{color:var(--acc);text-decoration:none}
+.sec{background:var(--acc);color:#fff;border-radius:8px 8px 0 0;padding:8px 24px;font-size:15px;margin-top:12px;display:inline-block}
+.sec+.card{margin-top:0;border-top-left-radius:0}
+.qt{font-size:16px;margin:0 0 4px;font-weight:400}
+.qt .star{color:var(--err)}
+.help{color:var(--mut);white-space:pre-line;margin:0 0 12px;font-size:13px}
+.hdr{font-size:20px;margin:0}
+input[type=text],input[type=email],textarea{width:100%;max-width:100%;border:0;border-bottom:1px solid var(--line);padding:6px 0;font:inherit;background:transparent;outline:0}
+input[type=text]:focus,input[type=email]:focus,textarea:focus{border-bottom:2px solid var(--acc)}
+.short{max-width:50%!important}
+textarea{resize:vertical;min-height:32px}
+select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:#fff;min-width:200px;max-width:100%}
+input[type=date]{font:inherit;padding:6px 0;border:0;border-bottom:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:12px;padding:8px 0;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--acc);margin:0;flex:none}
+.opt .otxt{flex:1}
+.scale{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;text-align:center}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:36px}
+.scale input{width:20px;height:20px;accent-color:var(--acc);margin:0}
+.scale .lab{align-self:flex-end;padding-bottom:4px;color:var(--ink)}
+.card.bad{border-color:var(--err)}
+.emsg{display:none;color:var(--err);font-size:12px;margin-top:10px}
+.card.bad .emsg{display:flex;gap:6px;align-items:center}
+.nav{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:4px;padding:9px 24px;font:500 14px/1.4 inherit;cursor:pointer}
+.btn:hover{background:var(--acc-d)}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--line)}
+.prog{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin-left:auto}
+.bar{width:160px;height:10px;background:#e0e0e0;border-radius:5px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--acc)}
+.clear{color:var(--acc);background:none;border:0;font:inherit;cursor:pointer;padding:0}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
+.foot a{color:var(--mut)}
+.done h1{font-size:28px;font-weight:400;margin:0 0 12px}
+.done a{color:var(--acc)}
+.sending{opacity:.6;pointer-events:none}
+@media (max-width:600px){.short{max-width:100%!important}.head h1{font-size:26px}.prog{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
-<main>
-<p class="home"><a href="https://tomoogo.github.io/">← Tom · portfolio</a> · <a href="https://tomoogo.github.io/brief/th/">ภาษาไทย + English</a></p>
-<h1>Client Brief</h1>
-<p class="sub">About 10 minutes. Your answers help me prepare a free 15-minute call and a fixed-price Scope Sheet. Please don&#x27;t send any data yet.</p>
-<form id="f" novalidate>
-<fieldset><legend>Your details</legend>
-<div class="q" id="box-name"><div class="qt">Name and company <span class="star">*</span></div><input type="text" name="name" required style="width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit"><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-contact"><div class="qt">Email, phone or LINE ID <span class="star">*</span></div><input type="text" name="contact" required style="width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit"><div class="err">Please answer this question.</div></div>
-</fieldset>
-<fieldset><legend>A. Your goal</legend>
-<div class="q" id="box-Q01"><div class="qt"><b>Q01.</b> What decision will you make with the result? <span class="star" title="required">*</span></div><p class="hint">Example: whether to stop selling our three slowest products.</p><textarea name="Q01" rows="3" required></textarea><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q02"><div class="qt"><b>Q02.</b> What kind of project is this? <span class="star" title="required">*</span></div><select name="Q02" required><option value="">— choose —</option><option value="Sales / revenue analysis">Sales / revenue analysis</option><option value="Customer analysis (who buys, who leaves)">Customer analysis (who buys, who leaves)</option><option value="Survey analysis">Survey analysis</option><option value="Marketing or campaign results">Marketing or campaign results</option><option value="Operations / inventory">Operations / inventory</option><option value="Forecasting">Forecasting</option><option value="Did a change work? (A/B test, before vs after)">Did a change work? (A/B test, before vs after)</option><option value="Research or measurement data">Research or measurement data</option><option value="Other">Other</option></select><input type="text" class="other" name="Q02_other" data-for="Q02" placeholder="Please specify" aria-label="Please specify" hidden><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q03"><div class="qt"><b>Q03.</b> Who will read the result? (tick all that apply) <span class="star" title="required">*</span></div><div class="multi req" data-q="Q03"><label class="opt"><input type="checkbox" name="Q03" value="Owner / CEO"> Owner / CEO</label><label class="opt"><input type="checkbox" name="Q03" value="Director or board"> Director or board</label><label class="opt"><input type="checkbox" name="Q03" value="Manager"> Manager</label><label class="opt"><input type="checkbox" name="Q03" value="My team"> My team</label><label class="opt"><input type="checkbox" name="Q03" value="Investors or lenders"> Investors or lenders</label><label class="opt"><input type="checkbox" name="Q03" value="Customers or the public"> Customers or the public</label><label class="opt"><input type="checkbox" name="Q03" value="Researchers / reviewers"> Researchers / reviewers</label></div><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q04"><div class="qt"><b>Q04.</b> What would a useful finding look like? Give one example. <span class="optl">optional</span></div><p class="hint">Example: knowing which customer group spends the most per order.</p><textarea name="Q04" rows="3"></textarea><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q05"><div class="qt"><b>Q05.</b> How urgent is this for you? <span class="star" title="required">*</span></div><div class="scale"><small>Nice to have</small><label class="sc"><input type="radio" name="Q05" value="1" required><span>1</span></label><label class="sc"><input type="radio" name="Q05" value="2" required><span>2</span></label><label class="sc"><input type="radio" name="Q05" value="3" required><span>3</span></label><label class="sc"><input type="radio" name="Q05" value="4" required><span>4</span></label><label class="sc"><input type="radio" name="Q05" value="5" required><span>5</span></label><small>Needed now</small></div><div class="err">Please answer this question.</div></div>
-</fieldset>
-<fieldset><legend>B. Your business</legend>
-<div class="q" id="box-Q06"><div class="qt"><b>Q06.</b> Which industry are you in? <span class="star" title="required">*</span></div><select name="Q06" required><option value="">— choose —</option><option value="Retail / e-commerce">Retail / e-commerce</option><option value="Food &amp; beverage">Food &amp; beverage</option><option value="Manufacturing">Manufacturing</option><option value="Healthcare">Healthcare</option><option value="Education">Education</option><option value="Finance / insurance">Finance / insurance</option><option value="Real estate">Real estate</option><option value="Tourism / hospitality">Tourism / hospitality</option><option value="Technology / startup">Technology / startup</option><option value="NGO / research / government">NGO / research / government</option><option value="Other">Other</option></select><input type="text" class="other" name="Q06_other" data-for="Q06" placeholder="Please specify" aria-label="Please specify" hidden><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q07"><div class="qt"><b>Q07.</b> How many people work in your organisation? <span class="star" title="required">*</span></div><label class="opt"><input type="radio" name="Q07" value="1–5" required> 1–5</label><label class="opt"><input type="radio" name="Q07" value="6–50" required> 6–50</label><label class="opt"><input type="radio" name="Q07" value="51–200" required> 51–200</label><label class="opt"><input type="radio" name="Q07" value="More than 200" required> More than 200</label><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q08"><div class="qt"><b>Q08.</b> Which tools do you use for reports today? (tick all that apply) <span class="optl">optional</span></div><div class="multi" data-q="Q08"><label class="opt"><input type="checkbox" name="Q08" value="Excel"> Excel</label><label class="opt"><input type="checkbox" name="Q08" value="Google Sheets"> Google Sheets</label><label class="opt"><input type="checkbox" name="Q08" value="Power BI"> Power BI</label><label class="opt"><input type="checkbox" name="Q08" value="Tableau"> Tableau</label><label class="opt"><input type="checkbox" name="Q08" value="Looker Studio"> Looker Studio</label><label class="opt"><input type="checkbox" name="Q08" value="Python / R"> Python / R</label><label class="opt"><input type="checkbox" name="Q08" value="Nothing yet"> Nothing yet</label></div><div class="err">Please answer this question.</div></div>
-</fieldset>
-<fieldset><legend>C. Your data</legend>
-<div class="q" id="box-Q09"><div class="qt"><b>Q09.</b> Where is your data? (tick all that apply) <span class="star" title="required">*</span></div><div class="multi req" data-q="Q09"><label class="opt"><input type="checkbox" name="Q09" value="Excel files"> Excel files</label><label class="opt"><input type="checkbox" name="Q09" value="Google Sheets"> Google Sheets</label><label class="opt"><input type="checkbox" name="Q09" value="POS system"> POS system</label><label class="opt"><input type="checkbox" name="Q09" value="Shopee / Lazada / TikTok Shop export"> Shopee / Lazada / TikTok Shop export</label><label class="opt"><input type="checkbox" name="Q09" value="Website or Google Analytics"> Website or Google Analytics</label><label class="opt"><input type="checkbox" name="Q09" value="Database (SQL)"> Database (SQL)</label><label class="opt"><input type="checkbox" name="Q09" value="Survey tool (Google Forms, etc.)"> Survey tool (Google Forms, etc.)</label><label class="opt"><input type="checkbox" name="Q09" value="Sensors / machines"> Sensors / machines</label><label class="opt"><input type="checkbox" name="Q09" value="Paper records"> Paper records</label><label class="opt"><input type="checkbox" name="Q09" value="Not sure"> Not sure</label></div><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q10"><div class="qt"><b>Q10.</b> Roughly how many rows of data? <span class="star" title="required">*</span></div><select name="Q10" required><option value="">— choose —</option><option value="Under 1,000">Under 1,000</option><option value="1,000–10,000">1,000–10,000</option><option value="10,000–100,000">10,000–100,000</option><option value="100,000–1 million">100,000–1 million</option><option value="Over 1 million">Over 1 million</option><option value="Not sure">Not sure</option></select><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q11"><div class="qt"><b>Q11.</b> How much time does the data cover? <span class="star" title="required">*</span></div><select name="Q11" required><option value="">— choose —</option><option value="Less than 3 months">Less than 3 months</option><option value="3–12 months">3–12 months</option><option value="1–3 years">1–3 years</option><option value="More than 3 years">More than 3 years</option><option value="Not sure">Not sure</option></select><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q12"><div class="qt"><b>Q12.</b> How clean is your data? <span class="star" title="required">*</span></div><div class="scale"><small>Very messy</small><label class="sc"><input type="radio" name="Q12" value="1" required><span>1</span></label><label class="sc"><input type="radio" name="Q12" value="2" required><span>2</span></label><label class="sc"><input type="radio" name="Q12" value="3" required><span>3</span></label><label class="sc"><input type="radio" name="Q12" value="4" required><span>4</span></label><label class="sc"><input type="radio" name="Q12" value="5" required><span>5</span></label><small>Ready to use</small></div><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q13"><div class="qt"><b>Q13.</b> Does the data include any personal data? (tick all that apply) <span class="star" title="required">*</span></div><p class="hint">If any are ticked, we sign a short PDPA data-processing agreement and you send only the columns the analysis needs.</p><div class="multi req" data-q="Q13"><label class="opt"><input type="checkbox" name="Q13" value="Names"> Names</label><label class="opt"><input type="checkbox" name="Q13" value="Phone numbers"> Phone numbers</label><label class="opt"><input type="checkbox" name="Q13" value="Emails"> Emails</label><label class="opt"><input type="checkbox" name="Q13" value="ID card / passport numbers"> ID card / passport numbers</label><label class="opt"><input type="checkbox" name="Q13" value="Addresses"> Addresses</label><label class="opt"><input type="checkbox" name="Q13" value="Health information"> Health information</label><label class="opt"><input type="checkbox" name="Q13" value="None of these"> None of these</label><label class="opt"><input type="checkbox" name="Q13" value="Not sure"> Not sure</label></div><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q14"><div class="qt"><b>Q14.</b> How would you like to share the data? <span class="star" title="required">*</span></div><p class="hint">Please don&#x27;t send data until the Scope Sheet is signed.</p><label class="opt"><input type="radio" name="Q14" value="Shared Google Drive folder" required> Shared Google Drive folder</label><label class="opt"><input type="radio" name="Q14" value="Shared OneDrive / SharePoint folder" required> Shared OneDrive / SharePoint folder</label><label class="opt"><input type="radio" name="Q14" value="Read-only database access" required> Read-only database access</label><label class="opt"><input type="radio" name="Q14" value="Other (please say)" required> Other (please say)</label><input type="text" class="other" name="Q14_other" data-for="Q14" placeholder="Please specify" aria-label="Please specify" hidden><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q15"><div class="qt"><b>Q15.</b> Who in your team knows the data best, and can they answer 2–3 short questions? <span class="optl">optional</span></div><textarea name="Q15" rows="3"></textarea><div class="err">Please answer this question.</div></div>
-</fieldset>
-<fieldset><legend>D. Your questions</legend>
-<div class="q" id="box-Q16"><div class="qt"><b>Q16.</b> What are the 1–3 questions you most want answered? <span class="star" title="required">*</span></div><p class="hint">Each one becomes a slide in your deck. Example: which product categories grew this year?</p><textarea name="Q16" rows="3" required></textarea><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q17"><div class="qt"><b>Q17.</b> What kind of analysis interests you? (tick all that apply) <span class="optl">optional</span></div><div class="multi" data-q="Q17"><label class="opt"><input type="checkbox" name="Q17" value="See trends over time"> See trends over time</label><label class="opt"><input type="checkbox" name="Q17" value="Compare groups (branches, products, customers)"> Compare groups (branches, products, customers)</label><label class="opt"><input type="checkbox" name="Q17" value="Find what drives a result"> Find what drives a result</label><label class="opt"><input type="checkbox" name="Q17" value="Forecast the next months"> Forecast the next months</label><label class="opt"><input type="checkbox" name="Q17" value="Group customers into segments"> Group customers into segments</label><label class="opt"><input type="checkbox" name="Q17" value="Test whether a change worked"> Test whether a change worked</label><label class="opt"><input type="checkbox" name="Q17" value="Check if a survey or measurement is reliable"> Check if a survey or measurement is reliable</label><label class="opt"><input type="checkbox" name="Q17" value="Not sure — please advise"> Not sure — please advise</label></div><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q18"><div class="qt"><b>Q18.</b> Has anyone analysed this before? <span class="optl">optional</span></div><p class="hint">If yes: what did they find, and can I see the file?</p><label class="opt"><input type="radio" name="Q18" value="Yes"> Yes</label><label class="opt"><input type="radio" name="Q18" value="No"> No</label><div class="err">Please answer this question.</div></div>
-</fieldset>
-<fieldset><legend>E. Delivery, timing and budget</legend>
-<div class="q" id="box-Q19"><div class="qt"><b>Q19.</b> What do you need delivered? (tick all that apply) <span class="star" title="required">*</span></div><div class="multi req" data-q="Q19"><label class="opt"><input type="checkbox" name="Q19" value="1-page executive summary"> 1-page executive summary</label><label class="opt"><input type="checkbox" name="Q19" value="Slide deck (PowerPoint + PDF)"> Slide deck (PowerPoint + PDF)</label><label class="opt"><input type="checkbox" name="Q19" value="Full written report"> Full written report</label><label class="opt"><input type="checkbox" name="Q19" value="Re-runnable code (Python notebooks)"> Re-runnable code (Python notebooks)</label><label class="opt"><input type="checkbox" name="Q19" value="Cleaned data + data dictionary"> Cleaned data + data dictionary</label><label class="opt"><input type="checkbox" name="Q19" value="Simple dashboard"> Simple dashboard</label><label class="opt"><input type="checkbox" name="Q19" value="Handover call"> Handover call</label></div><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q20"><div class="qt"><b>Q20.</b> Which language? <span class="star" title="required">*</span></div><label class="opt"><input type="radio" name="Q20" value="Thai" required> Thai</label><label class="opt"><input type="radio" name="Q20" value="English" required> English</label><label class="opt"><input type="radio" name="Q20" value="Both" required> Both</label><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q21"><div class="qt"><b>Q21.</b> Which slide style suits your audience? <span class="optl">optional</span></div><label class="opt"><input type="radio" name="Q21" value="Formal corporate"> Formal corporate</label><label class="opt"><input type="radio" name="Q21" value="Simple and clean"> Simple and clean</label><label class="opt"><input type="radio" name="Q21" value="Visual storytelling"> Visual storytelling</label><label class="opt"><input type="radio" name="Q21" value="Match our company template"> Match our company template</label><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q22"><div class="qt"><b>Q22.</b> When do you need the final result? <span class="star" title="required">*</span></div><p class="hint">Is it for a meeting? If so, the meeting date:</p><input type="date" name="Q22" required><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q23"><div class="qt"><b>Q23.</b> What budget range do you have in mind? <span class="star" title="required">*</span></div><select name="Q23" required><option value="">— choose —</option><option value="Under ฿3,500">Under ฿3,500</option><option value="฿3,500–5,000 (Quick Insight)">฿3,500–5,000 (Quick Insight)</option><option value="฿9,000–15,000 (Stakeholder Pack)">฿9,000–15,000 (Stakeholder Pack)</option><option value="฿20,000–35,000 (Decision Pack)">฿20,000–35,000 (Decision Pack)</option><option value="Above ฿35,000">Above ฿35,000</option><option value="Not sure — please advise">Not sure — please advise</option></select><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q24"><div class="qt"><b>Q24.</b> After delivery, what do you need? <span class="optl">optional</span></div><label class="opt"><input type="radio" name="Q24" value="One-off project"> One-off project</label><label class="opt"><input type="radio" name="Q24" value="Monthly or quarterly updates"> Monthly or quarterly updates</label><label class="opt"><input type="radio" name="Q24" value="Train my team to re-run it"> Train my team to re-run it</label><label class="opt"><input type="radio" name="Q24" value="Not sure yet"> Not sure yet</label><div class="err">Please answer this question.</div></div>
-</fieldset>
-<fieldset><legend>F. Working together</legend>
-<div class="q" id="box-Q25"><div class="qt"><b>Q25.</b> Who approves the work? <span class="star" title="required">*</span></div><textarea name="Q25" rows="3" required></textarea><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q26"><div class="qt"><b>Q26.</b> How many review rounds do you expect? <span class="optl">optional</span></div><label class="opt"><input type="radio" name="Q26" value="1 round"> 1 round</label><label class="opt"><input type="radio" name="Q26" value="2 rounds"> 2 rounds</label><label class="opt"><input type="radio" name="Q26" value="More than 2 (extra rounds are quoted separately)"> More than 2 (extra rounds are quoted separately)</label><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q27"><div class="qt"><b>Q27.</b> How should we keep in touch? (tick all that apply) <span class="star" title="required">*</span></div><div class="multi req" data-q="Q27"><label class="opt"><input type="checkbox" name="Q27" value="Email"> Email</label><label class="opt"><input type="checkbox" name="Q27" value="LINE"> LINE</label><label class="opt"><input type="checkbox" name="Q27" value="Video call"> Video call</label><label class="opt"><input type="checkbox" name="Q27" value="Phone"> Phone</label></div><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q28"><div class="qt"><b>Q28.</b> How did you hear about me? <span class="optl">optional</span></div><select name="Q28"><option value="">— choose —</option><option value="Fastwork">Fastwork</option><option value="Upwork">Upwork</option><option value="Fiverr">Fiverr</option><option value="LinkedIn">LinkedIn</option><option value="Facebook">Facebook</option><option value="Brochure">Brochure</option><option value="Friend / referral">Friend / referral</option><option value="Other">Other</option></select><input type="text" class="other" name="Q28_other" data-for="Q28" placeholder="Please specify" aria-label="Please specify" hidden><div class="err">Please answer this question.</div></div>
-<div class="q" id="box-Q29"><div class="qt"><b>Q29.</b> Confirmation <span class="star" title="required">*</span></div><div class="multi req" data-q="Q29"><label class="opt"><input type="checkbox" name="Q29" value="I have the right to share this data for this project."> I have the right to share this data for this project.</label><label class="opt"><input type="checkbox" name="Q29" value="I understand that data will be deleted or returned within 7 days of sign-off."> I understand that data will be deleted or returned within 7 days of sign-off.</label></div><div class="err">Please answer this question.</div></div>
-</fieldset>
-<button type="submit">Finish</button>
-<p class="note">Nothing is sent anywhere until you choose how to send it on the next step.</p>
-</form>
-<div id="done">
-<h2>Thank you</h2>
-<p>Please send your answers using one of the buttons below. I will reply within 24 hours on working days.</p>
-<button id="mail">Send by email</button><button class="ghost" id="copy">Copy answers</button><button class="ghost" id="dl">Download (.md)</button><button class="ghost" id="dlj">Download (.json)</button><button class="ghost" id="back">Edit answers</button>
-<pre id="out"></pre>
-</div>
-</main>
+<main id="app"></main>
 <script>
-const META = [{"id": "Q01", "title": "What decision will you make with the result?", "section": "A. Your goal", "type": "text"}, {"id": "Q02", "title": "What kind of project is this?", "section": "A. Your goal", "type": "dropdown"}, {"id": "Q03", "title": "Who will read the result? (tick all that apply)", "section": "A. Your goal", "type": "multi"}, {"id": "Q04", "title": "What would a useful finding look like? Give one example.", "section": "A. Your goal", "type": "text"}, {"id": "Q05", "title": "How urgent is this for you?", "section": "A. Your goal", "type": "scale"}, {"id": "Q06", "title": "Which industry are you in?", "section": "B. Your business", "type": "dropdown"}, {"id": "Q07", "title": "How many people work in your organisation?", "section": "B. Your business", "type": "single"}, {"id": "Q08", "title": "Which tools do you use for reports today? (tick all that apply)", "section": "B. Your business", "type": "multi"}, {"id": "Q09", "title": "Where is your data? (tick all that apply)", "section": "C. Your data", "type": "multi"}, {"id": "Q10", "title": "Roughly how many rows of data?", "section": "C. Your data", "type": "dropdown"}, {"id": "Q11", "title": "How much time does the data cover?", "section": "C. Your data", "type": "dropdown"}, {"id": "Q12", "title": "How clean is your data?", "section": "C. Your data", "type": "scale"}, {"id": "Q13", "title": "Does the data include any personal data? (tick all that apply)", "section": "C. Your data", "type": "multi"}, {"id": "Q14", "title": "How would you like to share the data?", "section": "C. Your data", "type": "single"}, {"id": "Q15", "title": "Who in your team knows the data best, and can they answer 2–3 short questions?", "section": "C. Your data", "type": "text"}, {"id": "Q16", "title": "What are the 1–3 questions you most want answered?", "section": "D. Your questions", "type": "text"}, {"id": "Q17", "title": "What kind of analysis interests you? (tick all that apply)", "section": "D. Your questions", "type": "multi"}, {"id": "Q18", "title": "Has anyone analysed this before?", "section": "D. Your questions", "type": "yesno"}, {"id": "Q19", "title": "What do you need delivered? (tick all that apply)", "section": "E. Delivery, timing and budget", "type": "multi"}, {"id": "Q20", "title": "Which language?", "section": "E. Delivery, timing and budget", "type": "single"}, {"id": "Q21", "title": "Which slide style suits your audience?", "section": "E. Delivery, timing and budget", "type": "single"}, {"id": "Q22", "title": "When do you need the final result?", "section": "E. Delivery, timing and budget", "type": "date"}, {"id": "Q23", "title": "What budget range do you have in mind?", "section": "E. Delivery, timing and budget", "type": "dropdown"}, {"id": "Q24", "title": "After delivery, what do you need?", "section": "E. Delivery, timing and budget", "type": "single"}, {"id": "Q25", "title": "Who approves the work?", "section": "F. Working together", "type": "text"}, {"id": "Q26", "title": "How many review rounds do you expect?", "section": "F. Working together", "type": "single"}, {"id": "Q27", "title": "How should we keep in touch? (tick all that apply)", "section": "F. Working together", "type": "multi"}, {"id": "Q28", "title": "How did you hear about me?", "section": "F. Working together", "type": "dropdown"}, {"id": "Q29", "title": "Confirmation", "section": "F. Working together", "type": "consent"}];
-const EMAIL = "tom.physics.unideb@gmail.com";
-const f = document.getElementById('f');
-function values(name){return [...f.querySelectorAll('[name="'+name+'"]')]
-  .filter(e=>(e.type==='checkbox'||e.type==='radio')?e.checked:true).map(e=>e.value.trim()).filter(Boolean)}
-function collect(){
-  const a={submitted:new Date().toISOString(),name:values('name').join(''),contact:values('contact').join(''),answers:{}};
-  META.forEach(q=>{let v=values(q.id);const o=f.querySelector('input.other[data-for="'+q.id+'"]');
-    if(o&&!o.hidden&&o.value.trim())v=v.map(x=>/^other/i.test(x)?'Other: '+o.value.trim():x);
-    a.answers[q.id]=(q.type==='multi'||q.type==='consent')?v:(v[0]||'')});
-  return a}
-function check(){
-  let first=null;
-  document.querySelectorAll('.q').forEach(b=>b.classList.remove('bad'));
-  f.querySelectorAll('[required]').forEach(e=>{const box=e.closest('.q');
-    if(!values(e.name).length){box.classList.add('bad');first=first||box}});
-  f.querySelectorAll('.multi.req').forEach(d=>{const q=META.find(m=>m.id===d.dataset.q);
-    const n=values(q.id).length, need=q.type==='consent'?d.querySelectorAll('input').length:1;
-    if(n<need){const box=d.closest('.q');box.classList.add('bad');first=first||box}});
-  f.querySelectorAll('input.other').forEach(o=>{if(!o.hidden&&!o.value.trim()){const box=o.closest('.q');box.classList.add('bad');first=first||box}});
-  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return false}
-  return true}
-function toMd(a){
-  let s='# Client Brief: '+a.name+'\n\nContact: '+a.contact+'\nSubmitted: '+a.submitted+'\n';
-  let sec='';
-  META.forEach(q=>{if(q.section!==sec){sec=q.section;s+='\n## '+sec+'\n'}
-    const v=a.answers[q.id];const t=Array.isArray(v)?(v.length?v.join('; '):'—'):(v||'—');
-    s+='\n**'+q.id+'. '+q.title+'**\n'+t+'\n'});
-  return s}
-function save(text,name,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);
-  const l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-let md='',js='',slug='brief';
-f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;
-  const a=collect();md=toMd(a);js=JSON.stringify(a,null,2);
-  slug=(a.name||'brief').replace(/[^\w฀-๿-]+/g,'_').slice(0,40);
-  document.getElementById('out').textContent=md;f.style.display='none';
-  document.getElementById('done').style.display='block';window.scrollTo(0,0)});
-f.addEventListener('change',e=>{const b=e.target.closest('.q');if(b)b.classList.remove('bad');
-  f.querySelectorAll('input.other').forEach(o=>{const on=values(o.dataset.for).some(x=>/^other/i.test(x));
-    if(on&&o.hidden){o.hidden=false;o.focus()}else if(!on){o.hidden=true}})});
-document.getElementById('mail').onclick=()=>{
-  const body=md.length>1800?md.slice(0,1800)+'\n\n[Answers cut to fit email. Full file attached]':md;
-  location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Client Brief: '+slug)+'&body='+encodeURIComponent(body)};
-document.getElementById('copy').onclick=e=>{navigator.clipboard.writeText(md).then(()=>{e.target.textContent='Copied ✓'})};
-document.getElementById('dl').onclick=()=>save(md,'client_brief_'+slug+'.md','text/markdown');
-document.getElementById('dlj').onclick=()=>save(js,'client_brief_'+slug+'.json','application/json');
-document.getElementById('back').onclick=()=>{document.getElementById('done').style.display='none';f.style.display='block'};
+const S = {"formId": "1FAIpQLSe14dCahxdom85SxXAsJdUD7hE6_qlwtOrU1cv4a8bxoTXuJg", "lang": "en", "title": "Welcome to Your DataSci", "intro": "You already have the growing data in Excel, a POS export, a survey nobody had time to read. What's missing is a clear answer you can act on. This 10-minute brief tells me what decision you're facing, what data you have, and when you need the answer. I use it to prepare a free 15-minute call and a fixed-price Scope Sheet, so there are no surprises.\n\nOur objective\nTo turn your raw data into a checked, re-runnable answer to one business question, delivered in a form your stakeholders can read in a minute and your team can reuse further.  let's cook now!!!", "entries": {"name": 1403838887, "phone": 1330857344, "Q01": 757310974, "Q02": 419775741, "Q03": 86580923, "Q04": 261556947, "Q05": 475467405, "Q06": 335849815, "Q07": 420313443, "Q08": 981963133, "Q09": 598558490, "Q10": 1964522527, "Q11": 2118624360, "Q12": 1479149828, "Q13": 1157277111, "Q14": 200205187, "Q15": 668549308, "Q16": 1610554789, "Q17": 2072538498, "Q18": 698873899, "Q19": 614081438, "Q20": 870293571, "Q21": 1146838898, "Q22": 641201390, "Q23": 820056010, "Q24": 243303070, "Q25": 1235726728, "Q26": 1483682851, "Q27": 1600501518, "Q28": 745173422, "Q29": 164763418}, "pages": [{"title": null, "items": [{"id": "name", "type": "short", "title": "Your Name or Company", "help": "", "required": true}, {"id": "phone", "type": "short", "title": "Phone or LINE ID (optional)", "help": "", "required": false}, {"type": "header", "title": "A. Your goal"}, {"id": "Q01", "type": "paragraph", "title": "Q01. What decision will you make with the result?", "help": "Example: whether to stop selling our three slowest products.", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q02", "type": "radio", "title": "Q02. What kind of project is this?", "help": "", "required": true, "options": ["Sales / revenue analysis", "Customer analysis (who buys, who leaves)", "Survey analysis", "Marketing or campaign results", "Operations / inventory", "Forecasting", "Did a change work? (A/B test, before vs after)", "Research or measurement data"], "other": true, "exact": 0}, {"id": "Q03", "type": "multi", "title": "Q03. Who will read the result? (tick all that apply)", "help": "", "required": true, "options": ["Owner / CEO", "Director or board", "Manager", "My team", "Investors or lenders", "Customers or the public", "Researchers / reviewers"], "other": false, "exact": 0}, {"id": "Q04", "type": "paragraph", "title": "Q04. What would a useful finding look like? Give one example.", "help": "Example: knowing which customer group spends the most per order.", "required": false, "options": [], "other": false, "exact": 0}, {"id": "Q05", "type": "scale", "title": "Q05. How urgent is this for you?", "help": "", "required": true, "options": [], "other": false, "exact": 0, "scale": {"min": 1, "max": 5, "low": "Nice to have", "high": "Needed now"}}]}, {"title": "B. Your business", "items": [{"id": "Q06", "type": "radio", "title": "Q06. Which industry are you in?", "help": "", "required": true, "options": ["Retail / e-commerce", "Food & beverage", "Manufacturing", "Healthcare", "Education", "Finance / insurance", "Real estate", "Tourism / hospitality", "Technology / startup", "NGO / research / government"], "other": true, "exact": 0}, {"id": "Q07", "type": "radio", "title": "Q07. How many people work in your organisation?", "help": "", "required": true, "options": ["1–5", "6–50", "51–200", "More than 200"], "other": false, "exact": 0}, {"id": "Q08", "type": "multi", "title": "Q08. Which tools do you use for reports today? (tick all that apply)", "help": "", "required": false, "options": ["Excel", "Google Sheets", "Power BI", "Tableau", "Looker Studio", "Python / R", "Nothing yet"], "other": false, "exact": 0}]}, {"title": "C. Your data", "items": [{"id": "Q09", "type": "multi", "title": "Q09. Where is your data? (tick all that apply)", "help": "", "required": true, "options": ["Excel files", "Google Sheets", "POS system", "Shopee / Lazada / TikTok Shop export", "Website or Google Analytics", "Database (SQL)", "Survey tool (Google Forms, etc.)", "Sensors / machines", "Paper records", "Not sure"], "other": false, "exact": 0}, {"id": "Q10", "type": "dropdown", "title": "Q10. Roughly how many rows of data?", "help": "", "required": true, "options": ["Under 1,000", "1,000–10,000", "10,000–100,000", "100,000–1 million", "Over 1 million", "Not sure"], "other": false, "exact": 0}, {"id": "Q11", "type": "dropdown", "title": "Q11. How much time does the data cover?", "help": "", "required": true, "options": ["Less than 3 months", "3–12 months", "1–3 years", "More than 3 years", "Not sure"], "other": false, "exact": 0}, {"id": "Q12", "type": "scale", "title": "Q12. How clean is your data?", "help": "", "required": true, "options": [], "other": false, "exact": 0, "scale": {"min": 1, "max": 5, "low": "Very messy", "high": "Ready to use"}}, {"id": "Q13", "type": "multi", "title": "Q13. Does the data include any personal data? (tick all that apply)", "help": "If any are ticked, we sign a short PDPA data-processing agreement and you send only the columns the analysis needs.", "required": true, "options": ["Names", "Phone numbers", "Emails", "ID card / passport numbers", "Addresses", "Health information", "None of these", "Not sure"], "other": false, "exact": 0}, {"id": "Q14", "type": "radio", "title": "Q14. How would you like to share the data?", "help": "Please don't send data until the Scope Sheet is signed.", "required": true, "options": ["Shared Google Drive folder", "Shared OneDrive / SharePoint folder", "Read-only database access"], "other": true, "exact": 0}, {"id": "Q15", "type": "paragraph", "title": "Q15. Who in your team knows the data best, and can they answer 2–3 short questions?", "help": "", "required": false, "options": [], "other": false, "exact": 0}]}, {"title": "D. Your questions", "items": [{"id": "Q16", "type": "paragraph", "title": "Q16. What are the 1–3 questions you most want answered?", "help": "Each one becomes a slide in your deck. Example: which product categories grew this year?", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q17", "type": "multi", "title": "Q17. What kind of analysis interests you? (tick all that apply)", "help": "", "required": false, "options": ["See trends over time", "Compare groups (branches, products, customers)", "Find what drives a result", "Forecast the next months", "Group customers into segments", "Test whether a change worked", "Check if a survey or measurement is reliable", "Not sure — please advise"], "other": false, "exact": 0}, {"id": "Q18", "type": "radio", "title": "Q18. Has anyone analysed this before?", "help": "If yes: what did they find, and can I see the file?", "required": false, "options": ["Yes", "No"], "other": false, "exact": 0}]}, {"title": "E. Delivery, timing and budget", "items": [{"id": "Q19", "type": "multi", "title": "Q19. What do you need delivered? (tick all that apply)", "help": "", "required": true, "options": ["1-page executive summary", "Slide deck (PowerPoint + PDF)", "Full written report", "Re-runnable code (Python notebooks)", "Cleaned data + data dictionary", "Simple dashboard", "Handover call"], "other": false, "exact": 0}, {"id": "Q20", "type": "radio", "title": "Q20. Which language?", "help": "", "required": true, "options": ["Thai", "English", "Both"], "other": false, "exact": 0}, {"id": "Q21", "type": "radio", "title": "Q21. Which slide style suits your audience?", "help": "", "required": false, "options": ["Formal corporate", "Simple and clean", "Visual storytelling", "Match our company template"], "other": false, "exact": 0}, {"id": "Q22", "type": "date", "title": "Q22. When do you need the final result?", "help": "Is it for a meeting? If so, the meeting date:", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q23", "type": "dropdown", "title": "Q23. What budget range do you have in mind?", "help": "", "required": true, "options": ["Under ฿3,500", "฿3,500–5,000 (Quick Insight)", "฿9,000–15,000 (Stakeholder Pack)", "฿20,000–35,000 (Decision Pack)", "Above ฿35,000", "Not sure — please advise"], "other": false, "exact": 0}, {"id": "Q24", "type": "radio", "title": "Q24. After delivery, what do you need?", "help": "", "required": false, "options": ["One-off project", "Monthly or quarterly updates", "Train my team to re-run it", "Not sure yet"], "other": false, "exact": 0}]}, {"title": "F. Working together", "items": [{"id": "Q25", "type": "paragraph", "title": "Q25. Who approves the work?", "help": "", "required": true, "options": [], "other": false, "exact": 0}, {"id": "Q26", "type": "radio", "title": "Q26. How many review rounds do you expect?", "help": "", "required": false, "options": ["1 round", "2 rounds", "More than 2 (extra rounds are quoted separately)"], "other": false, "exact": 0}, {"id": "Q27", "type": "multi", "title": "Q27. How should we keep in touch? (tick all that apply)", "help": "", "required": true, "options": ["Email", "LINE", "Video call", "Phone"], "other": false, "exact": 0}, {"id": "Q28", "type": "radio", "title": "Q28. How did you hear about me?", "help": "", "required": false, "options": ["Fastwork", "Upwork", "Fiverr", "LinkedIn", "Facebook", "Brochure", "Friend / referral"], "other": true, "exact": 0}, {"id": "Q29", "type": "multi", "title": "Q29. Confirmation", "help": "", "required": true, "options": ["I have the right to share this data for this project.", "I understand that data will be deleted or returned within the working period"], "other": false, "exact": 2}]}], "switch": ["th/", "ภาษาไทย + English"], "banner": "/assets/brief-banner.webp", "home": "https://tomoogo.github.io/"};
+const TH = S.lang === 'th';
+const T = TH ? {
+  next:'Next · ถัดไป', back:'Back · ย้อนกลับ', submit:'Submit · ส่ง', clear:'Clear form · ล้างแบบฟอร์ม',
+  req:'* Indicates required question · * จำเป็นต้องตอบ', email:'Email · อีเมล', yourEmail:'Your email',
+  ans:'Your answer · คำตอบของคุณ', choose:'Choose · เลือก', other:'Other: · อื่นๆ:', page:(a,b)=>'Page '+a+' of '+b,
+  must:'This is a required question · ข้อนี้จำเป็นต้องตอบ', badEmail:'Must be a valid email · กรุณากรอกอีเมลให้ถูกต้อง',
+  exact:n=>'Please tick all '+n+' boxes · กรุณาเลือกทั้ง '+n+' ข้อ', otherMissing:'Please write your "Other" answer · กรุณาระบุคำตอบ "อื่นๆ"',
+  doneT:'Thank you · ขอบคุณครับ', doneP:'Your response has been recorded. I will reply within 24 hours on working days.\nได้รับคำตอบของคุณแล้ว จะตอบกลับภายใน 24 ชั่วโมงในวันทำการ',
+  again:'Submit another response · ส่งคำตอบอีกครั้ง', fail:'Could not send. Please check your connection and try again. · ส่งไม่สำเร็จ กรุณาลองอีกครั้ง',
+  confirmClear:'Clear all answers? · ล้างคำตอบทั้งหมด?', home:'← Portfolio'
+} : {
+  next:'Next', back:'Back', submit:'Submit', clear:'Clear form', req:'* Indicates required question', email:'Email',
+  yourEmail:'Your email', ans:'Your answer', choose:'Choose', other:'Other:', page:(a,b)=>'Page '+a+' of '+b,
+  must:'This is a required question', badEmail:'Must be a valid email', exact:n=>'Please tick all '+n+' boxes',
+  otherMissing:'Please write your "Other" answer', doneT:'Thank you', 
+  doneP:'Your response has been recorded. I will reply within 24 hours on working days.',
+  again:'Submit another response', fail:'Could not send. Please check your connection and try again.',
+  confirmClear:'Clear all answers?', home:'← Portfolio'
+};
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let page = 0;
+const STORE = 'brief-' + S.formId;
+let A = {};
+try { A = JSON.parse(sessionStorage.getItem(STORE) || '{}'); } catch (e) { A = {}; }
+const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(A)); } catch (e) {} };
+
+function itemHTML(it) {
+  if (it.type === 'header') return '<div class="card"><h2 class="hdr">' + esc(it.title) + '</h2></div>';
+  const id = it.id, v = A[id], star = it.required ? ' <span class="star">*</span>' : '';
+  let f = '';
+  if (it.type === 'short') f = '<input type="text" class="short" data-q="'+id+'" placeholder="'+esc(T.ans)+'" value="'+esc(v||'')+'">';
+  else if (it.type === 'paragraph') f = '<textarea rows="1" data-q="'+id+'" placeholder="'+esc(T.ans)+'">'+esc(v||'')+'</textarea>';
+  else if (it.type === 'date') f = '<input type="date" data-q="'+id+'" value="'+esc(v||'')+'">';
+  else if (it.type === 'dropdown') f = '<select data-q="'+id+'"><option value="">'+esc(T.choose)+'</option>' +
+      it.options.map(o => '<option'+(v===o?' selected':'')+'>'+esc(o)+'</option>').join('') + '</select>';
+  else if (it.type === 'radio' || it.type === 'multi') {
+    const kind = it.type === 'radio' ? 'radio' : 'checkbox', sel = [].concat(v && v.sel || []);
+    f = it.options.map(o => '<label class="opt"><input type="'+kind+'" name="'+id+'" value="'+esc(o)+'"'+(sel.includes(o)?' checked':'')+'><span class="otxt">'+esc(o)+'</span></label>').join('');
+    if (it.other) f += '<label class="opt"><input type="'+kind+'" name="'+id+'" value="__other_option__"'+(sel.includes('__other_option__')?' checked':'')+'><span>'+esc(T.other)+'</span>' +
+      '<input type="text" class="otxt" data-other="'+id+'" value="'+esc(v && v.other || '')+'" aria-label="'+esc(T.other)+'"></label>';
+  } else if (it.type === 'scale') {
+    const s = it.scale; let b = '';
+    for (let i = s.min; i <= s.max; i++) b += '<label><span>'+i+'</span><input type="radio" name="'+id+'" value="'+i+'"'+(String(v)===String(i)?' checked':'')+'></label>';
+    f = '<div class="scale"><span class="lab">'+esc(s.low)+'</span>'+b+'<span class="lab">'+esc(s.high)+'</span></div>';
+  }
+  return '<div class="card" id="c-'+id+'"><p class="qt">'+esc(it.title)+star+'</p>' + (it.help ? '<p class="help">'+esc(it.help)+'</p>' : '') + f +
+    '<div class="emsg" role="alert">⚠ <span></span></div></div>';
+}
+
+function render() {
+  const P = S.pages, p = P[page], n = P.length;
+  let h = '';
+  if (page === 0) {
+    h += '<img class="banner" src="'+S.banner+'" alt="Data, analysis, idea" width="1004" height="449">';
+    h += '<div class="card head"><h1>'+esc(S.title)+'</h1><p class="intro">'+esc(S.intro)+'</p>' +
+      '<div class="meta"><span class="req">'+esc(T.req)+'</span><span><a href="'+esc(S.home)+'">'+esc(T.home)+'</a> · <a href="'+esc(S.switch[0])+'">'+esc(S.switch[1])+'</a></span></div></div>';
+    h += '<div class="card" id="c-email"><p class="qt">'+esc(T.email)+' <span class="star">*</span></p>' +
+      '<input type="email" class="short" data-q="email" placeholder="'+esc(T.yourEmail)+'" value="'+esc(A.email||'')+'" autocomplete="email"><div class="emsg" role="alert">⚠ <span></span></div></div>';
+  } else {
+    h += '<div class="card head"><h1 style="font-size:24px;margin:0">'+esc(S.title)+'</h1></div>';
+    h += '<div class="sec">'+esc(p.title)+'</div>';
+  }
+  h += p.items.map(itemHTML).join('');
+  h += '<div class="nav">' + (page > 0 ? '<button class="btn ghost" data-act="back">'+esc(T.back)+'</button>' : '') +
+    '<button class="btn" data-act="'+(page < n-1 ? 'next' : 'submit')+'">'+esc(page < n-1 ? T.next : T.submit)+'</button>' +
+    '<div class="prog"><div class="bar"><span style="width:'+Math.round((page+1)/n*100)+'%"></span></div>'+esc(T.page(page+1, n))+'</div>' +
+    '<button class="clear" data-act="clear">'+esc(T.clear)+'</button></div>';
+  h += '<p class="foot">Answers are sent securely to Google Forms. Never submit passwords.</p>';
+  app.innerHTML = h;
+  app.querySelectorAll('textarea').forEach(grow);
+  window.scrollTo(0, 0);
+}
+function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+
+function collectPage() {
+  app.querySelectorAll('[data-q]').forEach(e => { A[e.dataset.q] = e.value.trim(); });
+  for (const it of S.pages[page].items) {
+    if (it.type === 'radio' || it.type === 'multi' || it.type === 'scale') {
+      const sel = [...app.querySelectorAll('input[name="'+it.id+'"]:checked')].map(e => e.value);
+      if (it.type === 'scale') A[it.id] = sel[0] || '';
+      else { const o = app.querySelector('[data-other="'+it.id+'"]'); A[it.id] = {sel, other: o ? o.value.trim() : ''}; }
+    }
+  }
+  save();
+}
+function setErr(id, msg) { const c = document.getElementById('c-'+id); if (!c) return; c.classList.add('bad'); c.querySelector('.emsg span').textContent = msg; return c; }
+function validate() {
+  app.querySelectorAll('.card.bad').forEach(c => c.classList.remove('bad'));
+  let first = null; const mark = (id, m) => { const c = setErr(id, m); first = first || c; };
+  if (page === 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email || '')) mark('email', A.email ? T.badEmail : T.must);
+  for (const it of S.pages[page].items) {
+    if (it.type === 'header') continue;
+    const v = A[it.id];
+    if (it.type === 'radio' || it.type === 'multi') {
+      const sel = v ? v.sel : [];
+      if (it.required && !sel.length) mark(it.id, T.must);
+      else if (it.exact && sel.length && sel.length !== it.exact) mark(it.id, T.exact(it.exact));
+      else if (it.exact && it.required && sel.length !== it.exact) mark(it.id, T.exact(it.exact));
+      else if (sel.includes('__other_option__') && !v.other) mark(it.id, T.otherMissing);
+    } else if (it.required && !v) mark(it.id, T.must);
+  }
+  if (first) first.scrollIntoView({behavior: 'smooth', block: 'center'});
+  return !first;
+}
+
+function body() {
+  const b = new URLSearchParams(), E = S.entries;
+  b.append('emailAddress', A.email);
+  for (const p of S.pages) for (const it of p.items) {
+    if (it.type === 'header') continue;
+    const key = 'entry.' + E[it.id], v = A[it.id];
+    if (it.type === 'radio' || it.type === 'multi') {
+      if (!v) continue;
+      v.sel.forEach(s => b.append(key, s));
+      if (v.sel.includes('__other_option__')) b.append(key + '.other_option_response', v.other);
+    } else if (it.type === 'date') {
+      if (v) { const [y, m, d] = v.split('-'); b.append(key + '_year', y); b.append(key + '_month', String(+m)); b.append(key + '_day', String(+d)); }
+    } else if (v) b.append(key, v);
+  }
+  b.append('pageHistory', S.pages.map((_, i) => i).join(','));
+  b.append('fvv', '1');
+  return b;
+}
+async function submit(btn) {
+  app.classList.add('sending');
+  try {
+    await fetch('https://docs.google.com/forms/d/e/' + S.formId + '/formResponse', {method: 'POST', mode: 'no-cors', body: body()});
+    A = {}; save();
+    app.innerHTML = '<div class="card head done"><h1>'+esc(T.doneT)+'</h1><p class="intro">'+esc(T.doneP)+'</p><p><a href="" data-act="again">'+esc(T.again)+'</a></p></div>';
+    window.scrollTo(0, 0);
+  } catch (e) {
+    alertBox(T.fail);
+  } finally { app.classList.remove('sending'); }
+}
+function alertBox(m) { const d = document.createElement('div'); d.className = 'card bad'; d.innerHTML = '<div class="emsg" style="display:block">'+esc(m)+'</div>'; app.querySelector('.nav').before(d); }
+
+app.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  e.preventDefault();
+  const act = a.dataset.act;
+  if (act === 'again') { page = 0; render(); return; }
+  if (act === 'clear') { if (confirm(T.confirmClear)) { A = {}; save(); page = 0; render(); } return; }
+  collectPage();
+  if (act === 'back') { page--; render(); return; }
+  if (!validate()) return;
+  if (act === 'next') { page++; render(); }
+  else if (act === 'submit') submit(a);
+});
+app.addEventListener('input', e => {
+  if (e.target.tagName === 'TEXTAREA') grow(e.target);
+  if (e.target.dataset.other !== undefined && e.target.value) { const r = e.target.closest('label').querySelector('input[value="__other_option__"]'); if (r) r.checked = true; }
+  const c = e.target.closest('.card.bad'); if (c) c.classList.remove('bad');
+});
+app.addEventListener('change', e => { const c = e.target.closest('.card.bad'); if (c) c.classList.remove('bad'); });
+render();
 </script>
 </body>
 </html>
