@@ -107,9 +107,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav__links .nav__cta { color: var(--accent-ink); background: var(--text); }
 .nav__links .nav__cta:hover { color: var(--accent-ink); opacity: .85; }
 @media (prefers-color-scheme: dark) { .nav__links .nav__cta, .nav__links .nav__cta:hover { color: #0b0b0d; } }
-@media (max-width: 560px) {
-  .nav__links li:not(:last-child) { display: none; }
-}
+
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -752,3 +750,61 @@ main { padding-top: 56px; }
 .gslider.is-paused .gslider__time span { animation-play-state: paused; }
 @keyframes gsTime { to { width: 100%; } }
 @media (hover: none) { .gslider__nav { opacity: 1; } }
+
+/* Mobile menu */
+.nav__toggle { display: none; }
+@media (max-width: 860px) {
+  .nav__toggle {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 0 11px; margin-right: -8px; border: 0; border-radius: 12px;
+    background: transparent; cursor: pointer; order: 2;
+  }
+  .nav__toggle span { display: block; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s ease, opacity .2s ease; }
+  .nav { color: var(--text); }
+  .nav:not(.is-scrolled) .nav__toggle { color: #fff; }
+  .nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+  .nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav__links {
+    position: absolute; top: 56px; left: 12px; right: 12px;
+    flex-direction: column; align-items: stretch; gap: 2px; padding: 10px;
+    background: rgba(14, 22, 40, 0.96); border: 1px solid rgba(255,255,255,.1); border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.4);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    opacity: 0; transform: translateY(-8px); pointer-events: none; visibility: hidden;
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .nav.is-open .nav__links { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .2s ease, transform .2s ease; }
+  .nav__links a, .nav:not(.is-scrolled) .nav__links a:not(.nav__cta) { display: block; padding: 13px 16px; font-size: 17px; border-radius: 12px; color: #e8eef6; }
+  .nav__links a:hover, .nav__links a[aria-current="true"] { background: rgba(255,255,255,.07); color: #fff; }
+  .nav__links .nav__cta, .nav:not(.is-scrolled) .nav__links .nav__cta { margin-top: 6px; text-align: center; background: #fff; color: #0b0b0d; }
+}
+
+/* Ore P&L demo: portrait version on phones */
+.shot picture { display: block; width: 100%; height: 100%; }
+@media (max-width: 700px) {
+  #shot-orepl { aspect-ratio: auto; }
+  #shot-orepl img { height: auto; object-fit: contain; }
+}
+
+/* Phone layout fixes */
+.figs__swipe { display: none; }
+@media (max-width: 600px) {
+  .scroll-cue { display: none; }
+  /* project figures: swipe sideways instead of one very long column */
+  .figs__grid {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * clamp(28px, 4vw, 48px)); padding: 4px clamp(28px, 4vw, 48px) 14px;
+    scroll-padding-inline: clamp(28px, 4vw, 48px); scrollbar-width: none;
+  }
+  .figs__grid::-webkit-scrollbar { display: none; }
+  .figs__grid > li { flex: 0 0 82%; scroll-snap-align: start; }
+  .figs__grid > li[hidden] { display: none; }
+  .figs__swipe { display: block; margin: -6px 0 12px; font-size: 13px; color: var(--muted); }
+  /* filter chips: one swipeable row */
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * clamp(28px, 4vw, 48px)); padding-inline: clamp(28px, 4vw, 48px); }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters > * { flex: 0 0 auto; }
+  .feature--wide { padding-inline: 18px; }
+  .showcase__nav { display: none; }
+}

@@ -220,6 +220,7 @@
       bar.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', b === btn));
       const f = btn.dataset.filter;
       list.forEach((li) => { li.hidden = f !== 'all' && li.dataset.cat !== f; if (!li.hidden) li.classList.add('is-in'); });
+      const grid = bar.parentElement.querySelector('.figs__grid'); if (grid) grid.scrollLeft = 0;
     });
   });
 
@@ -282,4 +283,16 @@
     } else { visible = true; }
     restartBar(); if (!visible) el.classList.add('is-paused');
   });
+
+  // Mobile menu
+  (() => {
+    const navEl = document.querySelector('[data-nav]');
+    const btn = document.querySelector('[data-nav-toggle]');
+    if (!navEl || !btn) return;
+    const set = (open) => { navEl.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!navEl.classList.contains('is-open')); });
+    navEl.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('click', (e) => { if (navEl.classList.contains('is-open') && !navEl.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navEl.classList.contains('is-open')) { set(false); btn.focus(); } });
+  })();
 })();

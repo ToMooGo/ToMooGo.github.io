@@ -21,8 +21,9 @@
   <header class="nav" data-nav>
     <div class="nav__inner">
       <a class="nav__brand" href="#top" aria-label="Tom Thammavong, home">Tom Thammavong</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-nav-toggle><span></span><span></span><span></span></button>
       <nav aria-label="Sections">
-        <ul class="nav__links">
+        <ul class="nav__links" id="nav-links">
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Services</a></li>
@@ -148,7 +149,7 @@
               <button role="tab" aria-selected="false" aria-controls="shot-hyst" id="tab-hyst" tabindex="-1">Hysteresis lab</button>
             </div>
             <figure class="shot shot--gif" id="shot-orepl" role="tabpanel" aria-labelledby="tab-orepl">
-              <img src="assets/gifs/ore-pl-tracker.webp" width="1100" height="700" decoding="async" alt="Animated demo of my Excel VBA ore P&amp;L tool: the daily iron-ore price feeds price-on-grade, the cost structure, gross profit and a break-even chart, with suppliers compared.">
+              <picture><source media="(max-width: 700px)" srcset="assets/gifs/ore-pl-tracker-mobile.webp" width="630" height="1197"><img src="assets/gifs/ore-pl-tracker.webp" width="1100" height="700" decoding="async" alt="Animated demo of my Excel VBA ore P&amp;L tool: the daily iron-ore price feeds price-on-grade, the cost structure, gross profit and a break-even chart, with suppliers compared."></picture>
             </figure>
             <figure class="shot" id="shot-returns" role="tabpanel" aria-labelledby="tab-returns" hidden>
               <img src="assets/returns-dashboard.webp" width="1600" height="1244" loading="lazy" decoding="async" alt="Returns dashboard: market excess return chart, adjusted R² by industry and a nested F test of macro variables.">
@@ -320,6 +321,7 @@
             <button type="button" aria-pressed="false" data-filter="process">Process &amp; architecture</button>
             <button type="button" aria-pressed="false" data-filter="reports">Reports &amp; print</button>
           </div>
+          <p class="figs__swipe" aria-hidden="true">Swipe to see more →</p>
           <ul class="figs__grid">
             <li class="fig reveal" data-cat="physics">
               <button class="fig__btn" type="button" data-full="assets/projects/compton-camera.webp" aria-label="Enlarge: Compton camera geometry">
