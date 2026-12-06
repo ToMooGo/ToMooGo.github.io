@@ -96,8 +96,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: min(100% - 48px, var(--wrap)); margin-inline: auto;
   height: 56px; display: flex; align-items: center; justify-content: space-between;
 }
-.nav__logo { width: 32px; height: 32px; border-radius: 50%; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
-.nav__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: -0.01em; }
+.nav__logo { width: 40px; height: 40px; border-radius: 50%; display: block; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.nav__brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; text-decoration: none; letter-spacing: -0.01em; }
 .nav__links { display: flex; gap: 4px; align-items: center; }
 .nav__links a {
   display: inline-block; padding: 6px 12px; border-radius: 999px;
