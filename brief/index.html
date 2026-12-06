@@ -6,6 +6,7 @@
 <title>Welcome to Your DataSci</title>
 <meta name="description" content="Project brief for data analysis work with Tom Thammavong.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='16' font-weight='600' fill='white' text-anchor='middle'%3ETT%3C/text%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem('brief-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE work: a calm intake sheet from the same studio as the portfolio
    IDEA a project brief that fills like a consultant's intake sheet, one section at a time, with the route to a Scope Sheet always visible
@@ -103,16 +104,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 .done .tick{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:28px;margin-bottom:16px}
 .done ol{padding-left:20px;color:var(--mut)}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mut)}
-/* photo background */
-html{background:#0a1226}
+/* photo background, light and dark themes */
+html{background:light-dark(#eef2f9,#0a1226)}
 body{background:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,12,28,.55) 0%,rgba(6,12,28,.78) 45%,rgba(6,12,28,.9) 100%),url(/assets/brief-bg.webp) center/cover no-repeat}
-.brand,.hero h1,.intro strong{color:#fff}
-.brand b{background:#fff;color:#0a1226}
-.intro p{color:rgba(255,255,255,.84)}
-.panel,.rail,.route li,.lang{background:light-dark(#fff,#151c31)}
-.art{box-shadow:0 18px 50px -18px rgba(0,0,0,.7)}
-footer{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.18)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,light-dark(rgba(244,247,253,.80),rgba(6,12,28,.55)) 0%,light-dark(rgba(244,247,253,.90),rgba(6,12,28,.78)) 45%,light-dark(rgba(244,247,253,.96),rgba(6,12,28,.9)) 100%),url(/assets/brief-bg.webp) center/cover no-repeat}
+.brand,.hero h1,.intro strong{color:light-dark(#1d1d1f,#fff)}
+.brand b{background:light-dark(#1d1d1f,#fff);color:light-dark(#fff,#0a1226)}
+.intro p{color:light-dark(#3c3c43,rgba(255,255,255,.84))}
+.panel,.rail,.route li,.lang,.themebtn{background:light-dark(#fff,#151c31)}
+.art{box-shadow:0 18px 50px -18px rgba(0,0,0,.5)}
+footer{color:light-dark(#5f6368,rgba(255,255,255,.75));border-color:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.18))}
+.tools{display:flex;align-items:center;gap:10px}
+.themebtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);font-size:19px;line-height:1}
+.themebtn:hover{border-color:var(--acc)}
+.themebtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:860px){.sheet{grid-template-columns:minmax(0,1fr)}.rail{top:0;z-index:5;border-radius:0 0 16px 16px;padding:12px 16px;margin-inline:calc(-1*max(5vw,16px))}.rail ol,.rail .save{display:none}.rail .meter{margin:6px 0 0}.rail h3{font-size:14px}.rail .pct{margin:0;font-size:13px}.rail .head{display:flex;justify-content:space-between;gap:12px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'t' 'a' 'i' 'r'}.route{grid-template-columns:minmax(0,1fr)}.route li{display:flex;gap:12px;align-items:baseline}}
 @media(max-width:520px){.brand span{font-size:15px}.lang a{font-size:14px;padding:6px 12px;min-width:48px}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.scale .lab{grid-row:2;font-size:13px}.scale .lab:first-child{grid-column:1/3}.scale .lab:last-child{grid-column:4/6;text-align:right}.clear{margin-left:0}}
@@ -121,7 +126,7 @@ footer{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.18)}
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="brand" id="home" href="/"><b>TT</b><span>Tom Thammavong</span></a><nav class="lang" id="switch" aria-label="Language"></nav></header>
+  <header class="top"><a class="brand" id="home" href="/"><b>TT</b><span>Tom Thammavong</span></a><div class="tools"><button class="themebtn" id="theme" type="button"></button><nav class="lang" id="switch" aria-label="Language"></nav></div></header>
   <section class="hero" id="hero"></section>
   <figure class="flow" id="flow"><img src="/assets/data-pipeline.gif" alt="Data pipeline: collect, ingest, store, compute and use" width="1000" height="447" loading="lazy"><figcaption id="flowcap"></figcaption></figure>
   <main class="sheet"><aside class="rail" id="rail" aria-label="Progress"></aside><div class="panel" id="app" aria-live="polite"></div></main>
@@ -143,7 +148,7 @@ const T = TH ? {
   route:[['10 นาที','กรอกแบบฟอร์มนี้'],['15 นาที','โทรคุยฟรี'],['ราคาคงที่','ใน Scope Sheet']],
   foot:'คำตอบจะถูกส่งอย่างปลอดภัยไปยัง Google Forms ห้ามส่งรหัสผ่านหรือข้อมูลลูกค้าในแบบฟอร์มนี้',
   flow:'เส้นทางของข้อมูล: จากที่เก็บในวันนี้ สู่คำตอบที่ทีมของคุณนำไปใช้ได้',
-  about:'เกี่ยวกับคุณ'
+  about:'เกี่ยวกับคุณ', toLight:'เปลี่ยนเป็นธีมสว่าง', toDark:'เปลี่ยนเป็นธีมมืด'
 } : {
   next:'Next', back:'Back', submit:'Send my brief', clear:'Clear all answers', email:'Email', step:(a,b)=>'Step '+a+' of '+b,
   optional:'optional', choose:'Choose one', other:'Other', otherPh:'Please write it here',
@@ -154,7 +159,8 @@ const T = TH ? {
   progress:'Your brief', answered:(a,b)=>a+' of '+b+' required answered', saved:'Answers stay on this device until you send them.',
   route:[['10 min','Fill in this brief'],['15 min','Free call to talk it through'],['Fixed','Price in a Scope Sheet']],
   foot:'Answers are sent securely to Google Forms. Never send passwords or customer data here.',
-  flow:'How your data travels: from where it lives today to answers your team can use.'
+  flow:'How your data travels: from where it lives today to answers your team can use.',
+  toLight:'Switch to light theme', toDark:'Switch to dark theme'
 };
 const $ = id => document.getElementById(id);
 const app = $('app'), rail = $('rail');
@@ -170,6 +176,11 @@ const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({A, page
 $('home').href = S.home; $('switch').innerHTML = TH ? '<a href="'+esc(S.switch[0])+'" lang="en">EN</a><a href="./" aria-current="page" lang="th">ไทย</a>' : '<a href="./" aria-current="page" lang="en">EN</a><a href="'+esc(S.switch[0])+'" lang="th">ไทย</a>';
 $('foot').textContent = T.foot;
 $('flowcap').textContent = T.flow;
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const curTheme = () => document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light');
+const drawTheme = () => { const d = curTheme() === 'dark'; $('theme').textContent = d ? '☀' : '☾'; $('theme').setAttribute('aria-label', d ? T.toLight : T.toDark); $('theme').title = d ? T.toLight : T.toDark; };
+$('theme').addEventListener('click', () => { const t = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('brief-theme', t); } catch (e) {} drawTheme(); });
+mq.addEventListener('change', drawTheme); drawTheme();
 const paras = S.intro.split(/\n\s*\n/).map(p => { const l = p.split('\n'); return l.length > 1 && l[0].length < 40 ? '<p><strong>'+esc(l[0])+'</strong>'+esc(l.slice(1).join(' '))+'</p>' : '<p>'+esc(p)+'</p>'; }).join('');
 $('hero').innerHTML = '<h1>'+esc(S.title)+'</h1><div class="intro">'+paras+'</div><ol class="route">' +
   T.route.map(r => '<li><b>'+esc(r[0])+'</b>'+esc(r[1])+'</li>').join('') + '</ol>' +
