@@ -25,7 +25,10 @@ img{max-width:100%;display:block}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
 .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
 .brand b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:15px}
-.lang{white-space:nowrap;font-size:15px;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--surface)}
+.lang{display:flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}
+.lang a{white-space:nowrap;font-size:15px;font-weight:600;text-decoration:none;color:var(--mut);padding:7px 16px;border-radius:999px;min-width:56px;text-align:center}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:var(--acc);color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'i a' 'i r';column-gap:clamp(24px,4vw,56px);row-gap:16px;align-items:start;padding-block:clamp(16px,3vw,40px) clamp(28px,4vw,56px)}
 .hero h1{grid-area:t}
 .intro{grid-area:i}
@@ -99,13 +102,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mut)}
 @media(max-width:860px){.sheet{grid-template-columns:minmax(0,1fr)}.rail{top:0;z-index:5;border-radius:0 0 16px 16px;padding:12px 16px;margin-inline:calc(-1*max(5vw,16px))}.rail ol,.rail .save{display:none}.rail .meter{margin:6px 0 0}.rail h3{font-size:14px}.rail .pct{margin:0;font-size:13px}.rail .head{display:flex;justify-content:space-between;gap:12px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'t' 'a' 'i' 'r'}.route{grid-template-columns:minmax(0,1fr)}.route li{display:flex;gap:12px;align-items:baseline}}
-@media(max-width:520px){.brand span{font-size:15px}.lang{font-size:14px;padding:7px 12px}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.scale .lab{grid-row:2;font-size:13px}.scale .lab:first-child{grid-column:1/3}.scale .lab:last-child{grid-column:4/6;text-align:right}.clear{margin-left:0}}
+@media(max-width:520px){.brand span{font-size:15px}.lang a{font-size:14px;padding:6px 12px;min-width:48px}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.scale .lab{grid-row:2;font-size:13px}.scale .lab:first-child{grid-column:1/3}.scale .lab:last-child{grid-column:4/6;text-align:right}.clear{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.meter span{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="brand" id="home" href="/"><b>TT</b><span>Tom Thammavong</span></a><a class="lang" id="switch" href="th/"></a></header>
+  <header class="top"><a class="brand" id="home" href="/"><b>TT</b><span>Tom Thammavong</span></a><nav class="lang" id="switch" aria-label="Language"></nav></header>
   <section class="hero" id="hero"></section>
   <main class="sheet"><aside class="rail" id="rail" aria-label="Progress"></aside><div class="panel" id="app" aria-live="polite"></div></main>
 </div>
@@ -147,7 +150,7 @@ let A = {}, page = 0, reached = 0;
 try { const o = JSON.parse(sessionStorage.getItem(STORE) || '{}'); A = o.A || {}; page = o.page || 0; reached = o.reached || 0; } catch (e) {}
 const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({A, page, reached})); } catch (e) {} };
 
-$('home').href = S.home; $('switch').href = S.switch[0]; $('switch').textContent = S.switch[1];
+$('home').href = S.home; $('switch').innerHTML = TH ? '<a href="'+esc(S.switch[0])+'" lang="en">EN</a><a href="./" aria-current="page" lang="th">ไทย</a>' : '<a href="./" aria-current="page" lang="en">EN</a><a href="'+esc(S.switch[0])+'" lang="th">ไทย</a>';
 $('foot').textContent = T.foot;
 const paras = S.intro.split(/\n\s*\n/).map(p => { const l = p.split('\n'); return l.length > 1 && l[0].length < 40 ? '<p><strong>'+esc(l[0])+'</strong>'+esc(l.slice(1).join(' '))+'</p>' : '<p>'+esc(p)+'</p>'; }).join('');
 $('hero').innerHTML = '<h1>'+esc(S.title)+'</h1><div class="intro">'+paras+'</div><ol class="route">' +
