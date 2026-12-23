@@ -29,7 +29,7 @@ img{max-width:100%;display:block}
 .lang{display:flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:var(--shadow)}
 .lang a{white-space:nowrap;font-size:15px;font-weight:600;text-decoration:none;color:var(--mut);padding:7px 16px;border-radius:999px;min-width:56px;text-align:center}
 .lang a:hover{color:var(--ink)}
-.lang a[aria-current]{background:var(--acc);color:#fff}
+.lang a[aria-current]{background:#2563eb;color:#fff}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'t t' 'i a' 'i r';column-gap:clamp(24px,4vw,56px);row-gap:16px;align-items:start;padding-block:clamp(16px,3vw,40px) clamp(28px,4vw,56px)}
 .hero h1{grid-area:t}
 .intro{grid-area:i}
@@ -48,7 +48,7 @@ h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.025em;marg
 .flow figcaption{font-size:15px;color:#6e6e73;margin-top:10px}
 .sheet{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:64px}
 .rail{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
-.rail h3{font-size:15px;margin:0 0 4px}
+.rail h3,.rail .rail-t{font-size:15px;margin:0 0 4px}
 .rail .pct{font-size:14px;color:var(--mut);margin:0 0 12px}
 .meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}
 .meter span{display:block;height:100%;background:var(--ok);transition:width .4s}
@@ -94,7 +94,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 .q.bad .emsg{display:block}
 .q.bad input,.q.bad select,.q.bad textarea,.q.bad .opt{border-color:var(--err)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
-.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:13px 26px;background:var(--acc);color:#fff;cursor:pointer;min-height:48px}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:999px;padding:13px 26px;background:#2563eb;color:#fff;cursor:pointer;min-height:48px}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .clear{margin-left:auto;font:inherit;font-size:14px;background:none;border:0;color:var(--mut);cursor:pointer;text-decoration:underline;padding:10px 0}
@@ -118,18 +118,23 @@ footer{color:light-dark(#5f6368,rgba(255,255,255,.75));border-color:light-dark(r
 .themebtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);font-size:19px;line-height:1}
 .themebtn:hover{border-color:var(--acc)}
 .themebtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media(max-width:860px){.sheet{grid-template-columns:minmax(0,1fr)}.rail{top:0;z-index:5;border-radius:0 0 16px 16px;padding:12px 16px;margin-inline:calc(-1*max(5vw,16px))}.rail ol,.rail .save{display:none}.rail .meter{margin:6px 0 0}.rail h3{font-size:14px}.rail .pct{margin:0;font-size:13px}.rail .head{display:flex;justify-content:space-between;gap:12px}}
+@media(max-width:860px){.sheet{grid-template-columns:minmax(0,1fr)}.rail{top:0;z-index:5;border-radius:0 0 16px 16px;padding:12px 16px;margin-inline:calc(-1*max(5vw,16px))}.rail ol,.rail .save{display:none}.rail .meter{margin:6px 0 0}.rail h3,.rail .rail-t{font-size:14px}.rail .pct{margin:0;font-size:13px}.rail .head{display:flex;justify-content:space-between;gap:12px}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:'t' 'a' 'i' 'r'}.route{grid-template-columns:minmax(0,1fr)}.route li{display:flex;gap:12px;align-items:baseline}}
 @media(max-width:520px){.brand span{font-size:15px}.lang a{font-size:14px;padding:6px 12px;min-width:48px}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.scale .lab{grid-row:2;font-size:13px}.scale .lab:first-child{grid-column:1/3}.scale .lab:last-child{grid-column:4/6;text-align:right}.clear{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.meter span{transition:none}}
+button,a,label{touch-action:manipulation}
+.sec:focus{outline:none}
+.sec:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top"><a class="brand" id="home" href="/"><img class="logo" src="/assets/tommy-t-logo.png" alt="" width="36" height="36"><span>Tommy T.</span></a><div class="tools"><button class="themebtn" id="theme" type="button"></button><nav class="lang" id="switch" aria-label="Language"></nav></div></header>
+  <main id="main">
   <section class="hero" id="hero"></section>
   <figure class="flow" id="flow"><img src="/assets/data-pipeline.gif" alt="Data pipeline: collect, ingest, store, compute and use" width="1000" height="447" loading="lazy"><figcaption id="flowcap"></figcaption></figure>
-  <main class="sheet"><aside class="rail" id="rail" aria-label="Progress"></aside><div class="panel" id="app" aria-live="polite"></div></main>
+  <div class="sheet"><aside class="rail" id="rail" aria-label="Progress"></aside><div class="panel" id="app"></div></div>
+  </main>
 </div>
 <footer><div class="wrap" id="foot"></div></footer>
 <script>
@@ -194,7 +199,7 @@ function pageDone(i) { return qs(i).every(it => !it.required || filled(it)) && (
 function drawRail() {
   let req = 1, got = isEmail(A.email) ? 1 : 0;
   P.forEach((p, i) => qs(i).forEach(it => { if (it.required) { req++; if (filled(it)) got++; } }));
-  rail.innerHTML = '<div class="head"><h3>'+esc(T.progress)+'</h3><p class="pct">'+esc(T.step(page+1, N))+' · '+esc(pageName(page))+'</p></div>' +
+  rail.innerHTML = '<div class="head"><h2 class="rail-t">'+esc(T.progress)+'</h2><p class="pct">'+esc(T.step(page+1, N))+' · '+esc(pageName(page))+'</p></div>' +
     '<div class="meter"><span style="width:'+Math.round(got/req*100)+'%"></span></div><p class="pct">'+esc(T.answered(got, req))+'</p><ol>' +
     P.map((p, i) => '<li class="'+(i===page?'cur ':'')+(i!==page&&i<=reached&&pageDone(i)?'ok':'')+'"><button type="button" data-go="'+i+'"'+(i>reached?' disabled':'')+'><i>'+(i!==page&&i<=reached&&pageDone(i)?'✓':i+1)+'</i>'+esc(pageName(i))+'</button></li>').join('') +
     '</ol><p class="save">'+esc(T.saved)+'</p>';
@@ -207,28 +212,28 @@ function field(it) {
   if (it.type === 'paragraph') return '<textarea id="f-'+id+'" data-q="'+id+'" rows="3">'+esc(v||'')+'</textarea>';
   if (it.type === 'date') return '<input type="date" id="f-'+id+'" data-q="'+id+'" value="'+esc(v||'')+'">';
   if (it.type === 'dropdown') return '<select id="f-'+id+'" data-q="'+id+'"><option value="">'+esc(T.choose)+'</option>' + it.options.map(o => '<option'+(v===o?' selected':'')+'>'+esc(o)+'</option>').join('') + '</select>';
-  if (it.type === 'scale') { const s = it.scale; let b = ''; for (let i = s.min; i <= s.max; i++) b += '<label><input type="radio" name="'+id+'" value="'+i+'"'+(String(v)===String(i)?' checked':'')+'>'+i+'</label>'; return '<div class="scale" role="radiogroup"><span class="lab">'+esc(s.low)+'</span>'+b+'<span class="lab">'+esc(s.high)+'</span></div>'; }
+  if (it.type === 'scale') { const s = it.scale; let b = ''; for (let i = s.min; i <= s.max; i++) b += '<label><input type="radio" name="'+id+'" value="'+i+'"'+(String(v)===String(i)?' checked':'')+'>'+i+'</label>'; return '<div class="scale" role="radiogroup" aria-labelledby="l-'+id+'"><span class="lab">'+esc(s.low)+'</span>'+b+'<span class="lab">'+esc(s.high)+'</span></div>'; }
   const kind = it.type === 'radio' ? 'radio' : 'checkbox', sel = [].concat(v && v.sel || []);
   let f = it.options.map(o => '<label class="opt"><input type="'+kind+'" name="'+id+'" value="'+esc(o)+'"'+(sel.includes(o)?' checked':'')+'><span>'+esc(o)+'</span></label>').join('');
   if (it.other) f += '<label class="opt other"><input type="'+kind+'" name="'+id+'" value="__other_option__"'+(sel.includes('__other_option__')?' checked':'')+'><span>'+esc(T.other)+'</span><input type="text" data-other="'+id+'" value="'+esc(v && v.other || '')+'" placeholder="'+esc(T.otherPh)+'" aria-label="'+esc(T.other)+'"></label>';
-  return '<div class="opts">'+f+'</div>';
+  return '<div class="opts" role="group" aria-labelledby="l-'+id+'">'+f+'</div>';
 }
 function q(it) {
   if (it.type === 'header') return qn++ ? '<h3 class="sub">'+esc(strip(it.title))+'</h3>' : '';
   const m = /^(Q\d+)\.\s*(.*)$/.exec(it.title), lab = m ? '<span class="n">'+m[1].slice(1)+'</span>'+esc(m[2]) : esc(it.title);
   const tag = /optional|ไม่บังคับ/i.test(it.title) ? '' : it.required ? ' <span class="star" aria-hidden="true">*</span>' : ' <span class="opt-tag">('+esc(T.optional)+')</span>';
   const forId = ['short','paragraph','date','dropdown'].includes(it.type) ? ' for="f-'+it.id+'"' : '';
-  return '<div class="q" id="c-'+it.id+'"><label class="qt"'+forId+'>'+lab+tag+'</label>'+(it.help?'<p class="help">'+esc(it.help)+'</p>':'')+field(it)+'<div class="emsg" role="alert"></div></div>';
+  return '<div class="q" id="c-'+it.id+'"><label class="qt" id="l-'+it.id+'"'+forId+'>'+lab+tag+'</label>'+(it.help?'<p class="help">'+esc(it.help)+'</p>':'')+field(it)+'<div class="emsg" role="alert"></div></div>';
 }
 
 function render(scroll) {
   const p = P[page]; qn = 0;
-  let h = '<p class="step">'+esc(T.step(page+1, N))+'</p><h2 class="sec">'+esc(page === 0 ? (TH ? T.about : 'About you') : pageName(page))+'</h2>';
-  if (page === 0) h += '<div class="q" id="c-email"><label class="qt" for="f-email">'+esc(T.email)+' <span class="star" aria-hidden="true">*</span></label><input type="email" id="f-email" data-q="email" value="'+esc(A.email||'')+'" autocomplete="email"><div class="emsg" role="alert"></div></div>';
+  let h = '<p class="step">'+esc(T.step(page+1, N))+'</p><h2 class="sec" tabindex="-1">'+esc(page === 0 ? (TH ? T.about : 'About you') : pageName(page))+'</h2>';
+  if (page === 0) h += '<div class="q" id="c-email"><label class="qt" for="f-email">'+esc(T.email)+' <span class="star" aria-hidden="true">*</span></label><input type="email" id="f-email" data-q="email" value="'+esc(A.email||'')+'" autocomplete="email" spellcheck="false" inputmode="email"><div class="emsg" role="alert"></div></div>';
   h += p.items.map(q).join('');
   h += '<div class="nav">'+(page>0?'<button class="btn ghost" data-act="back">'+esc(T.back)+'</button>':'')+'<button class="btn" data-act="'+(page<N-1?'next':'submit')+'">'+esc(page<N-1?T.next+' →':T.submit)+'</button><button class="clear" data-act="clear">'+esc(T.clear)+'</button></div>';
   app.innerHTML = h; drawRail(); save();
-  if (scroll) app.scrollIntoView({behavior: 'smooth', block: 'start'});
+  if (scroll) { app.scrollIntoView({behavior: 'smooth', block: 'start'}); const h = app.querySelector('h2.sec'); if (h) h.focus({preventScroll: true}); }
 }
 
 function collect() {
@@ -242,9 +247,9 @@ function collect() {
   save();
 }
 function validate() {
-  app.querySelectorAll('.q.bad').forEach(c => c.classList.remove('bad'));
+  app.querySelectorAll('.q.bad').forEach(c => c.classList.remove('bad')); app.querySelectorAll('[aria-invalid]').forEach(f => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
   let first = null;
-  const mark = (id, m) => { const c = $('c-'+id); if (!c) return; c.classList.add('bad'); c.querySelector('.emsg').textContent = m; first = first || c; };
+  const mark = (id, m) => { const c = $('c-'+id); if (!c) return; c.classList.add('bad'); const em = c.querySelector('.emsg'); em.id = 'e-'+id; em.textContent = m; c.querySelectorAll('input,select,textarea').forEach(f => { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', 'e-'+id); }); first = first || c; };
   if (page === 0 && !isEmail(A.email)) mark('email', A.email ? T.badEmail : T.must);
   for (const it of qs(page)) {
     const v = A[it.id];
