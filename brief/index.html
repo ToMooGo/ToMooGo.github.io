@@ -123,6 +123,7 @@ footer{color:light-dark(#5f6368,rgba(255,255,255,.75));border-color:light-dark(r
 @media(max-width:520px){.brand span{font-size:15px}.lang a{font-size:14px;padding:6px 12px;min-width:48px}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}.scale .lab{grid-row:2;font-size:13px}.scale .lab:first-child{grid-column:1/3}.scale .lab:last-child{grid-column:4/6;text-align:right}.clear{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.meter span{transition:none}}
 button,a,label{touch-action:manipulation}
+.hero h1,h2.sec,.qt{text-wrap:balance}
 .sec:focus{outline:none}
 .sec:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
 </style>
@@ -169,6 +170,7 @@ const T = TH ? {
 };
 const $ = id => document.getElementById(id);
 const app = $('app'), rail = $('rail');
+const L = o => (S.labels && S.labels[o]) || o;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip = t => String(t || '').replace(/^[A-F]\.\s*/, '');
 const P = S.pages, N = P.length;
@@ -211,10 +213,10 @@ function field(it) {
   if (it.type === 'short') return '<input type="text" id="f-'+id+'" data-q="'+id+'" value="'+esc(v||'')+'"'+(id==='name'?' autocomplete="organization"':id==='phone'?' autocomplete="tel"':'')+'>';
   if (it.type === 'paragraph') return '<textarea id="f-'+id+'" data-q="'+id+'" rows="3">'+esc(v||'')+'</textarea>';
   if (it.type === 'date') return '<input type="date" id="f-'+id+'" data-q="'+id+'" value="'+esc(v||'')+'">';
-  if (it.type === 'dropdown') return '<select id="f-'+id+'" data-q="'+id+'"><option value="">'+esc(T.choose)+'</option>' + it.options.map(o => '<option'+(v===o?' selected':'')+'>'+esc(o)+'</option>').join('') + '</select>';
+  if (it.type === 'dropdown') return '<select id="f-'+id+'" data-q="'+id+'"><option value="">'+esc(T.choose)+'</option>' + it.options.map(o => '<option value="'+esc(o)+'"'+(v===o?' selected':'')+'>'+esc(L(o))+'</option>').join('') + '</select>';
   if (it.type === 'scale') { const s = it.scale; let b = ''; for (let i = s.min; i <= s.max; i++) b += '<label><input type="radio" name="'+id+'" value="'+i+'"'+(String(v)===String(i)?' checked':'')+'>'+i+'</label>'; return '<div class="scale" role="radiogroup" aria-labelledby="l-'+id+'"><span class="lab">'+esc(s.low)+'</span>'+b+'<span class="lab">'+esc(s.high)+'</span></div>'; }
   const kind = it.type === 'radio' ? 'radio' : 'checkbox', sel = [].concat(v && v.sel || []);
-  let f = it.options.map(o => '<label class="opt"><input type="'+kind+'" name="'+id+'" value="'+esc(o)+'"'+(sel.includes(o)?' checked':'')+'><span>'+esc(o)+'</span></label>').join('');
+  let f = it.options.map(o => '<label class="opt"><input type="'+kind+'" name="'+id+'" value="'+esc(o)+'"'+(sel.includes(o)?' checked':'')+'><span>'+esc(L(o))+'</span></label>').join('');
   if (it.other) f += '<label class="opt other"><input type="'+kind+'" name="'+id+'" value="__other_option__"'+(sel.includes('__other_option__')?' checked':'')+'><span>'+esc(T.other)+'</span><input type="text" data-other="'+id+'" value="'+esc(v && v.other || '')+'" placeholder="'+esc(T.otherPh)+'" aria-label="'+esc(T.other)+'"></label>';
   return '<div class="opts" role="group" aria-labelledby="l-'+id+'">'+f+'</div>';
 }
