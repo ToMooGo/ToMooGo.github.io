@@ -809,3 +809,29 @@ main { padding-top: 56px; }
   .feature--wide { padding-inline: 18px; }
   .showcase__nav { display: none; }
 }
+
+/* ---- Fixes from the design-skill audit (Vercel Web Interface Guidelines, UI UX Pro Max) ---- */
+:root { color-scheme: light dark; }
+html { -webkit-tap-highlight-color: transparent; }
+a, button, [role="tab"], summary { touch-action: manipulation; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.stat__num, .chat__form, .gslider__cap { font-variant-numeric: tabular-nums; }
+section[id], [id].stats__cards { scroll-margin-top: 72px; }
+.ico { display: inline-block; vertical-align: -3px; flex: none; }
+.hl__icon .ico { vertical-align: middle; }
+/* Skip link: hidden until focused with the keyboard */
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: #fff; color: #0b0b0d; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: top .2s ease; }
+.skip-link:focus { top: 12px; }
+/* White text on blue needs at least 4.5:1 contrast */
+.btn--primary, .filters button[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.btn--primary:hover { background: #1d4fd8; opacity: 1; }
+/* Visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #4c8dff; outline-offset: 2px; }
+/* Slider dots: 24px tap area, same small look */
+.gslider__dots { gap: 0; }
+.gslider__dots button { position: relative; width: 24px; height: 24px; background: transparent; border-radius: 0; }
+.gslider__dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 4px; transform: translate(-50%, -50%); background: rgba(255,255,255,.28); transition: width .2s ease, background-color .2s ease; }
+.gslider__dots button[aria-current="true"] { width: 34px; background: transparent; }
+.gslider__dots button[aria-current="true"]::before { width: 22px; background: #8ab89a; }
+.chat-fab:focus-visible { outline-offset: 3px; }
